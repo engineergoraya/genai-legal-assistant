@@ -1,0 +1,19 @@
+{
+ "test_rouge_model": {
+  "rouge1": 0.169,
+  "rouge2": 0.0483,
+  "rougeL": 0.164
+ },
+ "test_rouge_lead15_baseline": {
+  "rouge1": 0.2681,
+  "rouge2": 0.0817,
+  "rougeL": 0.2191
+ },
+ "n_test": 45,
+ "n_train": 259,
+ "warm_start_from_lm": false,
+ "params": 7578624,
+ "best_val_loss": 3.86724845568339,
+ "epochs_run": 32,
+ "train_seconds": 128.3
+}

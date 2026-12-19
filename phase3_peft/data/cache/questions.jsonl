@@ -1,0 +1,632 @@
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "What is the standard return window for most items bought on Amazon?"}
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "How long does it typically take for Amazon to receive and process a return?"}
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "Will I get my money back on an Amazon gift card balance within 2-3 hours if I request that refund method?"}
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "Does Amazon require items to be in a boxed and labeled state for most returns?"}
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "What happens if I return an item that was purchased in an Amazon bundle with savings?"}
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "Can I return an item using an instant return at the point of delivery if it was delivered with deluxe delivery and assembly?"}
+{"doc_id": "D01", "company": "Amazon", "type": "normal", "question": "Who should I contact if I accidentally sent the wrong item to Amazon in my return package?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Can I return Apple-branded products purchased during the 2026 holiday season past January 2027?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Will Amazon charge me a return shipping fee if I return a heavy and bulky item?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Are Kindle books that I receive as a gift eligible to be exchanged before I accept them?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Can I return a digital book accidentally bought from the Kindle Store after I have already read it?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Will Amazon cover all of my return postage costs if I use an Amazon Global Store item that requires a self-paid return?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Can I get a full refund for an item sold in the Amazon Haul store that cost under $3?"}
+{"doc_id": "D01", "company": "Amazon", "type": "conditional", "question": "Am I allowed to return an item from an Amazon Business account order?"}
+{"doc_id": "D01", "company": "Amazon", "type": "multi_clause", "question": "What is the specific late fee percentage I will be charged if I miss the return by date on Amazon, and does this change depending on how many days have passed?"}
+{"doc_id": "D01", "company": "Amazon", "type": "multi_clause", "question": "If I return an Amazon Renewed product, how do the return windows differ between acceptable condition items and premium condition items?"}
+{"doc_id": "D01", "company": "Amazon", "type": "multi_clause", "question": "What are the rules for returning opened software or video games on Amazon, and what is the exact restocking fee applied in that situation?"}
+{"doc_id": "D01", "company": "Amazon", "type": "multi_clause", "question": "What criteria make an item qualify as heavy and bulky on Amazon, and how is the return shipping fee determined for those specific products?"}
+{"doc_id": "D01", "company": "Amazon", "type": "unanswerable", "question": "Can I return an Amazon item to a physical brick-and-mortar Whole Foods store near me?"}
+{"doc_id": "D01", "company": "Amazon", "type": "unanswerable", "question": "Do I need to pay for return shipping if I am an Amazon Prime member?"}
+{"doc_id": "D01", "company": "Amazon", "type": "unanswerable", "question": "How many days does it take for a refund to hit a PayPal account linked to Amazon?"}
+{"doc_id": "D01", "company": "Amazon", "type": "unanswerable", "question": "Can I exchange an Amazon item directly for a different color without creating a new order?"}
+{"doc_id": "D02", "company": "Apple", "type": "normal", "question": "What is the standard timeframe Apple gives me to return an item I ordered online?"}
+{"doc_id": "D02", "company": "Apple", "type": "normal", "question": "How do I find the commodity code when shipping a high-value item from Puerto Rico back to Apple?"}
+{"doc_id": "D02", "company": "Apple", "type": "normal", "question": "Will Apple let me return an item I received as a gift?"}
+{"doc_id": "D02", "company": "Apple", "type": "normal", "question": "How do I get a shipping label printed for my Apple return?"}
+{"doc_id": "D02", "company": "Apple", "type": "conditional", "question": "Can I return an opened software item to Apple for a refund?"}
+{"doc_id": "D02", "company": "Apple", "type": "conditional", "question": "Will Apple refund my credit card within five business days?"}
+{"doc_id": "D02", "company": "Apple", "type": "conditional", "question": "If I need to exchange a custom-configured Mac, can I do that directly at a local U.S. Apple Store?"}
+{"doc_id": "D02", "company": "Apple", "type": "conditional", "question": "Can I return an eligible holiday purchase made on December 10 through January?"}
+{"doc_id": "D02", "company": "Apple", "type": "multi_clause", "question": "If I bought an item using my Apple Account balance, how will Apple issue my refund, and is there any situation where that method changes?"}
+{"doc_id": "D02", "company": "Apple", "type": "multi_clause", "question": "If I want to return an online order that shipped directly to my business, what initial step do I need to take, and where can I physically drop off the package?"}
+{"doc_id": "D02", "company": "Apple", "type": "unanswerable", "question": "Does Apple charge a restocking fee if I return a MacBook Pro after 10 days?"}
+{"doc_id": "D02", "company": "Apple", "type": "unanswerable", "question": "Can I get a cash refund if I return an item to an Apple Retail Store in London?"}
+{"doc_id": "D03", "company": "Daraz", "type": "normal", "question": "What should I do if my Daraz order arrives broken?"}
+{"doc_id": "D03", "company": "Daraz", "type": "normal", "question": "Will Daraz accept a return if the clothes I ordered do not fit me?"}
+{"doc_id": "D03", "company": "Daraz", "type": "normal", "question": "Can I return a wrong item I received from Daraz?"}
+{"doc_id": "D03", "company": "Daraz", "type": "normal", "question": "Are items bought from Daraz Mall protected by a authenticity guarantee?"}
+{"doc_id": "D03", "company": "Daraz", "type": "conditional", "question": "Can I return an item on Daraz after wearing it?"}
+{"doc_id": "D03", "company": "Daraz", "type": "conditional", "question": "Does Daraz cover all items under their 2x Money Back Guarantee?"}
+{"doc_id": "D03", "company": "Daraz", "type": "conditional", "question": "Can I place tape directly on the original manufacturer box when returning a Daraz package?"}
+{"doc_id": "D03", "company": "Daraz", "type": "conditional", "question": "Is change of mind accepted for every category on Daraz?"}
+{"doc_id": "D03", "company": "Daraz", "type": "multi_clause", "question": "How many days do I have to submit a return request on Daraz, and what condition must the product be in?"}
+{"doc_id": "D03", "company": "Daraz", "type": "multi_clause", "question": "What happens if Daraz rejects my return request, and how long does the return delivery take?"}
+{"doc_id": "D03", "company": "Daraz", "type": "unanswerable", "question": "How much does Daraz charge for return shipping fees in Karachi?"}
+{"doc_id": "D03", "company": "Daraz", "type": "unanswerable", "question": "Can I exchange my Daraz purchase for a different color instead of getting a refund?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "normal", "question": "How many days do I have to bring a pair of shoes back to a Hush Puppies retail store for an exchange?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "normal", "question": "What standard shipping fee does Hush Puppies charge for Cash On Delivery orders?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "normal", "question": "What is the duration of the footwear claim policy offered by Hush Puppies starting from the purchase date?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "normal", "question": "Which credit card will Hush Puppies use if they issue a refund for an out-of-stock item?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "conditional", "question": "Can I get a cash refund for my purchase at Hush Puppies?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "conditional", "question": "Will Hush Puppies accept an online order cancellation after the package has already been shipped out?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "conditional", "question": "Are shipping fees reimbursed by Hush Puppies when an item is refunded?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "conditional", "question": "Can I exchange an item at Hush Puppies if I waited a month before submitting my request?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "multi_clause", "question": "If I bought something at full price from Hush Puppies and it later went on discount, at what price will they calculate my exchange?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "multi_clause", "question": "What are the exact time limits and reporting steps required by Hush Puppies if my package arrives with a faulty or incorrect item?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "unanswerable", "question": "Does Hush Puppies provide international shipping to customers living in the United States?"}
+{"doc_id": "D04", "company": "Hush Puppies", "type": "unanswerable", "question": "Can I use store loyalty points to purchase clearance items online at Hush Puppies?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "normal", "question": "Can I cancel my online order with Gul Ahmed before they start processing the shipment?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "normal", "question": "How long does it usually take for an online exchange process with Gul Ahmed to be completed?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "normal", "question": "Will Gul Ahmed provide me with a free pickup if I choose their online exchange process?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "normal", "question": "What email address should I use to reach out to the customer service department at Gul Ahmed?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "conditional", "question": "Can I return a defective item I received in an international shipment from Gul Ahmed?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "conditional", "question": "Will Gul Ahmed accept my exchange if I notify them of my intention within the first 3 days after delivery?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "conditional", "question": "Are there any circumstances where I can get a refund on a credit card order placed with Gul Ahmed?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "conditional", "question": "Can I send back a pair of shorts purchased from Gul Ahmed if they don't fit right?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "multi_clause", "question": "Within what timeframe must I report my domestic purchase for exchange, and what condition must the items be in to qualify?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "multi_clause", "question": "If Gul Ahmed agrees to issue a refund on my card, what specific situation triggers it and how many days will the credit take to show up?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "unanswerable", "question": "Does Gul Ahmed charge any restocking fees when I send back an unwanted dress from a domestic order?"}
+{"doc_id": "D05", "company": "Gul Ahmed (Ideas)", "type": "unanswerable", "question": "Can I drop off my Gul Ahmed online returns at any of their physical retail stores in Karachi?"}
+{"doc_id": "D06", "company": "IKEA", "type": "normal", "question": "How long do I have to bring back an unopened item to IKEA for my money back?"}
+{"doc_id": "D06", "company": "IKEA", "type": "normal", "question": "Will IKEA give me cash if I return something, or use my original payment method?"}
+{"doc_id": "D06", "company": "IKEA", "type": "normal", "question": "What is the phone number for the IKEA US Customer Support Center if I have a broken part?"}
+{"doc_id": "D06", "company": "IKEA", "type": "normal", "question": "Can I drop off my IKEA return at an IKEA Planning Studio?"}
+{"doc_id": "D06", "company": "IKEA", "type": "conditional", "question": "Can I return an opened item to IKEA for a full refund?"}
+{"doc_id": "D06", "company": "IKEA", "type": "conditional", "question": "Will IKEA accept a return of a promotional item if I keep the main purchase?"}
+{"doc_id": "D06", "company": "IKEA", "type": "conditional", "question": "Is it possible to return custom countertops to IKEA?"}
+{"doc_id": "D06", "company": "IKEA", "type": "conditional", "question": "Do I need to show identification when making a return at IKEA?"}
+{"doc_id": "D06", "company": "IKEA", "type": "multi_clause", "question": "What documents do I need to bring to IKEA to return a product, and within what timeframe must I do it if it's unopened?"}
+{"doc_id": "D06", "company": "IKEA", "type": "multi_clause", "question": "How does IKEA handle a refund if I didn't return a promotional item that came with my original purchase?"}
+{"doc_id": "D06", "company": "IKEA", "type": "unanswerable", "question": "Can I return a mattress to IKEA after sleeping on it for 60 days?"}
+{"doc_id": "D06", "company": "IKEA", "type": "unanswerable", "question": "Does IKEA charge a restocking fee if I return furniture without its original box?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "normal", "question": "How many days do I have to report a stained item to J.?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "normal", "question": "Can I return a Junaid Jamshed item if the box arrives unsealed?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "normal", "question": "What email address should I use at J. if the size I bought doesn't fit?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "normal", "question": "Will J. accept a return if the item received is incomplete?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "conditional", "question": "Can I get an exchange on a discounted product at J.?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "conditional", "question": "Will J. let me exchange a product if the color looks slightly different from the website photo?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "conditional", "question": "Is it possible to return a damaged J. order if I send photos?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "conditional", "question": "Can I return an item to J. if I used it once?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "multi_clause", "question": "Can I exchange a J. sale item if I received the wrong product?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "multi_clause", "question": "What is the time limit for reporting a defect to J. and what proof do I need to send?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "unanswerable", "question": "Can I drop off my J. return at a local post office instead of waiting for a pickup?"}
+{"doc_id": "D07", "company": "J. (Junaid Jamshed)", "type": "unanswerable", "question": "Do I have to pay a delivery fee when J. sends my replacement item?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "normal", "question": "What is the standard nationwide shipping fee for orders from Nishat Outlet Online?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "normal", "question": "How long are coupons valid after they are issued by Nishat Outlet Online?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "normal", "question": "What phone number should I call to report a problem to Nishat Outlet Online?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "normal", "question": "Where are returned items inspected by Nishat Outlet Online?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "conditional", "question": "Can I get my money back on my credit card if I request a refund from Nishat Outlet Online?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "conditional", "question": "Can I return a damaged item to Nishat Outlet Online if I received it in that condition?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "conditional", "question": "Will Nishat Outlet Online accept a return if the item was washed?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "conditional", "question": "Can I return an item I bought from Nishat Outlet Online if more than a week has passed since my purchase?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "multi_clause", "question": "How soon do I need to notify Nishat Outlet Online about a damaged delivery, and what contact method should I use?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "multi_clause", "question": "What happens if my returned item passes inspection at Nishat Outlet Online regarding how I get my reimbursement?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "unanswerable", "question": "Can I visit a physical Nishat Outlet store in Lahore to process an online return?"}
+{"doc_id": "D08", "company": "Nishat Linen", "type": "unanswerable", "question": "Does Nishat Outlet Online charge extra for international shipping to the UK?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Does Outfitters sell past season articles on their website?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Can I use my Visa card to pay for an order on Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Will Outfitters notify me by email if a sold-out item comes back in stock within 15 days?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Can I place an order over the phone with Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Does Outfitters charge a flat shipping fee plus an FBR POS fee on orders within Pakistan?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Can I receive my Outfitters order at a post office box?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Is personal information shared or rented to third parties by Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Can I make an online purchase at Outfitters as a guest without creating an account?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Will I receive a confirmation email once my Outfitters order is placed successfully?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Can I find the size chart to the right of each photo on Outfitters product pages?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Does Outfitters cover return shipping costs if I receive a defective product?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "normal", "question": "Can I use the app to scan the tag of an Outfitters item and view it on their website?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I cancel my online order after it has been placed on Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I return sale items for a full refund at an Outfitters store?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I pay for my order when I pick it up at an Outfitters store?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Are price discrepancies between the Outfitters website and garment tags resolved in favor of the website?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I exchange items that I purchased during a promotion at Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Will my Outfitters order be delivered in 5-7 working days even during sale periods?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I exchange fragrances and jewelry that I bought at an Outfitters store?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Do I have to register an account to modify my delivery address for future purchases on Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I modify the delivery method after my Outfitters order has already been completed?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Will Outfitters keep a delivery address updated for future purchases if I change it during the checkout shipping step?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I get an email notification for a sold-out Outfitters item after 20 days have passed?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "conditional", "question": "Can I add items to a completed Outfitters order if it hasn't left the warehouse yet?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "What is the time limit for returning online orders via courier, and how do I initiate the process with Outfitters?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "What are the time frames for exchanging in-store purchases, and what items are strictly excluded from this policy?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "How long do I have to report a damaged product to Outfitters, and which department should I contact?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "What happens to my Outfitters order if I am not home during delivery, and how many times will the courier attempt delivery?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "What are the delivery timeframes for regular days versus sales at Outfitters, and what happens to orders placed on weekends?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "Can I exchange sale items at an Outfitters store, and if so, what specific restriction applies to them?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "What should I do if I receive a faulty item from Outfitters, and what details must I provide in my communication?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "multi_clause", "question": "How many confirmation calls does Outfitters make for cash on delivery orders, and what happens if they are left unattended?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "Does Outfitters offer international shipping to the United Kingdom and Europe?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "Can I use PayPal as a payment method when checking out on the Outfitters website?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "Are there any physical Outfitters retail stores located in Canada?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "What is the loyalty point conversion rate for the Outfitters VIP rewards club?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "Can I purchase physical gift cards at local Outfitters cash registers?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "Does Outfitters provide tailoring and clothing alteration services in their physical stores?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "What is the exact percentage of organic cotton used in Outfitters summer t-shirts?"}
+{"doc_id": "D09", "company": "Outfitters", "type": "unanswerable", "question": "Can I book a personal styling appointment with an in-store assistant at Outfitters?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "normal", "question": "What is the processing time for an online exchange with Sapphire?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "normal", "question": "Who handles the courier drop-off service for returning items to Sapphire?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "normal", "question": "Where are Sapphire's online credit vouchers sent once issued?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "normal", "question": "What documentation do I need to show when making an in-store return at Sapphire?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "conditional", "question": "Can I bring an item bought online back to a physical Sapphire store?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "conditional", "question": "Will Sapphire let me swap my online purchase for something more expensive?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "conditional", "question": "Do I have to pay anything to ship my items back to Sapphire for an exchange?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "conditional", "question": "Are markdown pieces eligible to be swapped at Sapphire?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "multi_clause", "question": "What happens if the specific clothing piece I wanted for my exchange is completely out of stock at Sapphire?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "multi_clause", "question": "Under what exact circumstances can I request a return for an online order, and what will I receive in return?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "unanswerable", "question": "Can I request a home pickup for my Sapphire return instead of driving to a courier drop-off point?"}
+{"doc_id": "D10", "company": "Sapphire", "type": "unanswerable", "question": "Does Sapphire offer direct refunds back to my credit card if I return a faulty product?"}
+{"doc_id": "D11", "company": "Apple", "type": "normal", "question": "How long does the standard Apple hardware warranty last?"}
+{"doc_id": "D11", "company": "Apple", "type": "normal", "question": "Can I return my Apple product to an Apple-owned retail store for a refund if I disagree with the warranty terms?"}
+{"doc_id": "D11", "company": "Apple", "type": "normal", "question": "What entity acts as the warrantor for Apple products under this document?"}
+{"doc_id": "D11", "company": "Apple", "type": "normal", "question": "Do I need to check online help resources before seeking warranty service from Apple?"}
+{"doc_id": "D11", "company": "Apple", "type": "normal", "question": "Will my replaced Apple item become the property of Apple?"}
+{"doc_id": "D11", "company": "Apple", "type": "conditional", "question": "Will Apple cover the repair of cosmetic damage on my iPad?"}
+{"doc_id": "D11", "company": "Apple", "type": "conditional", "question": "Can I get warranty service for my iPhone in any country I choose?"}
+{"doc_id": "D11", "company": "Apple", "type": "conditional", "question": "Will my replacement part receive a brand new full year warranty?"}
+{"doc_id": "D11", "company": "Apple", "type": "conditional", "question": "Can I avoid getting charged the retail price when using the DIY parts service if I fail to send back the old component?"}
+{"doc_id": "D11", "company": "Apple", "type": "conditional", "question": "Will Apple cover defects caused by normal wear and tear if the device is less than six months old?"}
+{"doc_id": "D11", "company": "Apple", "type": "multi_clause", "question": "What happens to the data on my device when I send it in for warranty service, and are they liable if I lose important files?"}
+{"doc_id": "D11", "company": "Apple", "type": "multi_clause", "question": "Am I allowed to open up my Apple device myself to fix a hardware issue, and does the warranty protect me if doing so causes additional damage?"}
+{"doc_id": "D11", "company": "Apple", "type": "multi_clause", "question": "What obligations do I have regarding customs duties if I seek warranty support outside my original purchase country, and can Apple restrict that service location?"}
+{"doc_id": "D11", "company": "Apple", "type": "multi_clause", "question": "What options does Apple have when fulfilling a valid warranty claim, and how long is the resulting coverage on the replacement unit?"}
+{"doc_id": "D11", "company": "Apple", "type": "unanswerable", "question": "How much does Apple charge for out-of-warranty screen repairs on an iPhone 14?"}
+{"doc_id": "D11", "company": "Apple", "type": "unanswerable", "question": "Can I transfer my remaining Apple warranty to a buyer on eBay if I sell my iPad?"}
+{"doc_id": "D11", "company": "Apple", "type": "unanswerable", "question": "Does Apple offer a monthly subscription plan that extends hardware warranty coverage indefinitely?"}
+{"doc_id": "D11", "company": "Apple", "type": "unanswerable", "question": "What is the exact turnaround time in business days for mail-in repairs at the California repair facility?"}
+{"doc_id": "D12", "company": "Apple", "type": "normal", "question": "What is the duration of the Apple One Year Limited Warranty?"}
+{"doc_id": "D12", "company": "Apple", "type": "normal", "question": "Are consumable parts like batteries covered if they simply diminish over time through normal use?"}
+{"doc_id": "D12", "company": "Apple", "type": "normal", "question": "Will Apple delete the contents of my device's storage media during warranty service?"}
+{"doc_id": "D12", "company": "Apple", "type": "normal", "question": "Can I open my Apple product myself to perform my own repairs?"}
+{"doc_id": "D12", "company": "Apple", "type": "normal", "question": "Who owns the replaced item once Apple provides a replacement product or part?"}
+{"doc_id": "D12", "company": "Apple", "type": "conditional", "question": "Are consumable parts like batteries covered under Apple's warranty under any circumstances?"}
+{"doc_id": "D12", "company": "Apple", "type": "conditional", "question": "Is cosmetic damage like scratches on ports ever covered by the warranty?"}
+{"doc_id": "D12", "company": "Apple", "type": "conditional", "question": "Do I have to pay for shipping when using Apple's mail-in service?"}
+{"doc_id": "D12", "company": "Apple", "type": "conditional", "question": "Am I required to provide a credit card authorization when doing do-it-yourself parts service?"}
+{"doc_id": "D12", "company": "Apple", "type": "conditional", "question": "Can replacement parts assume a warranty term longer than the remaining term of the original warranty?"}
+{"doc_id": "D12", "company": "Apple", "type": "multi_clause", "question": "What happens to my data during warranty service, and is Apple responsible if I lose my software programs or information?"}
+{"doc_id": "D12", "company": "Apple", "type": "multi_clause", "question": "If I seek warranty service in a country other than where I originally purchased my device, what extra costs or compliance rules might apply to me?"}
+{"doc_id": "D12", "company": "Apple", "type": "multi_clause", "question": "What options does Apple have for providing warranty service, and can they restrict service to the country where the device was originally sold?"}
+{"doc_id": "D12", "company": "Apple", "type": "unanswerable", "question": "How much does Apple charge for out-of-warranty screen repairs on an iPhone 13?"}
+{"doc_id": "D12", "company": "Apple", "type": "unanswerable", "question": "Can I transfer my Apple warranty to someone else if I sell my Mac on eBay?"}
+{"doc_id": "D12", "company": "Apple", "type": "unanswerable", "question": "What is the exact processing time in business days for a mail-in repair at the Texas service center?"}
+{"doc_id": "D13", "company": "Samsung", "type": "normal", "question": "What service options are available to get warranty help from Samsung?"}
+{"doc_id": "D13", "company": "Samsung", "type": "normal", "question": "Does Samsung cover cosmetic damage like scratches on my device under the warranty?"}
+{"doc_id": "D13", "company": "Samsung", "type": "normal", "question": "What happens to the ownership of parts and products that Samsung replaces during a warranty repair?"}
+{"doc_id": "D13", "company": "Samsung", "type": "normal", "question": "Whose responsibility is it to make sure data is backed up before sending a Samsung device in for service?"}
+{"doc_id": "D13", "company": "Samsung", "type": "conditional", "question": "Are used devices eligible for the Samsung Standard Limited Warranty?"}
+{"doc_id": "D13", "company": "Samsung", "type": "conditional", "question": "Will Samsung cover a battery that has fallen below 80% capacity if a third-party charger was used?"}
+{"doc_id": "D13", "company": "Samsung", "type": "conditional", "question": "Does Samsung cover products that were purchased for use outside of the United States?"}
+{"doc_id": "D13", "company": "Samsung", "type": "conditional", "question": "Can warranty service be performed on a Samsung device if the serial number has been removed or defaced?"}
+{"doc_id": "D13", "company": "Samsung", "type": "multi_clause", "question": "What is the warranty coverage duration for a replaced Samsung product if the original warranty has almost expired?"}
+{"doc_id": "D13", "company": "Samsung", "type": "multi_clause", "question": "What options do I have if Samsung finds non-warranted damage or a cracked screen that prevents them from evaluating my device?"}
+{"doc_id": "D13", "company": "Samsung", "type": "unanswerable", "question": "How much does Samsung charge for shipping a repaired phone back to me under the warranty?"}
+{"doc_id": "D13", "company": "Samsung", "type": "unanswerable", "question": "Is the Samsung Galaxy Watch Ultra covered under a separate international warranty if I travel to Europe?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Does Daraz store user personal data in places like Singapore?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "What encryption technology does Daraz use when processing my financial details?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Can I stop receiving marketing emails from Daraz by using an unsubscribe function?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "What is the email address for the Daraz privacy office if I have questions?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Does Daraz allow minors to use the platform on their own without supervision?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Are links to third-party merchant websites covered by the Daraz privacy policy?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Does Daraz collect location data when I check for deals near me?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Do I need to sign up for an account to have this Daraz privacy policy apply to me?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Does Daraz automatically record IP addresses when I visit their platform?"}
+{"doc_id": "D14", "company": "Daraz", "type": "normal", "question": "Will Daraz share my data with Alibaba group entities?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Can Daraz charge me an administrative fee for requesting access to my personal data?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Can I use Daraz if I am under the age of majority?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Will Daraz transfer my personal data outside my country without my knowledge?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Does Daraz require my prior consent before collecting computer data using cookies?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Can Daraz refuse my request to correct errors in my personal data?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Can Daraz retain my personal data indefinitely for any reason?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Is Daraz responsible for the privacy practices of affiliated third-party websites?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Can I continue using Daraz services after withdrawing my consent for data processing?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Does Daraz always have to notify me before updating its privacy policy?"}
+{"doc_id": "D14", "company": "Daraz", "type": "conditional", "question": "Can I submit personal data belonging to other individuals like my friends to Daraz?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "What happens to my account services and liability if I withdraw my consent for Daraz to process my data?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "How does Daraz handle data sharing with third parties, and what rules do they follow to keep that data secure?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "What steps does Daraz take to protect my personal data, and are internet transmissions guaranteed to be completely secure?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "How does Daraz collect computer data when I visit their platform, and what specific purposes are behind this collection?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "Under what conditions can minors interact with Daraz, and who bears responsibility if unapproved data is submitted?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "Can Daraz transfer my personal data internationally, and what legal safeguards apply to these cross-border transfers?"}
+{"doc_id": "D14", "company": "Daraz", "type": "multi_clause", "question": "What options do I have to access or correct my personal data on Daraz, and can any fees or refusals apply to this process?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "How much does Daraz charge per month for a premium buyer subscription?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "Can I delete my Daraz account permanently using an SMS command?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "What is the direct phone number for the Daraz customer support hotline in Karachi?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "How many days does it take for Daraz to process a refund to my credit card?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "Does Daraz offer a warranty on electronics purchased from third-party sellers?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "What tax percentage does Daraz apply to international shipments?"}
+{"doc_id": "D14", "company": "Daraz", "type": "unanswerable", "question": "Can I use cryptocurrency to pay for items on the Daraz platform?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "Who acts as the data controller responsible for personal data processing on the foodpanda Pakistan platform?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What email address should I use to contact foodpanda Pakistan's data protection officer?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What is the parent company of foodpanda Pakistan?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What minimum character length does foodpanda require for a customer account password?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "Will foodpanda Pakistan sell or rent my personal data to third parties?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What categories of personal data are included in foodpanda's master data?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "How long does foodpanda retain my user account if I do not use it?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "Where does foodpanda run its user platforms and databases?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What happens to my cart items if I accidentally close the foodpanda app or browser?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "Can I delete my foodpanda account directly through my user profile?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What data do foodpanda and Facebook collect to create Page Insights?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "normal", "question": "What happens if a product is unavailable and foodpanda's riders or restaurants need to reach me?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda charge me a fee when I request access to my personal data?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Will I receive direct marketing emails from foodpanda if I did not consent during registration?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda share my personal data with an acquiring company during a business merger?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda continue storing my data even after standard retention periods have expired?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Will foodpanda restaurants or riders have access to my payment data?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda receive all the profile information stored in my Facebook account when I use Single Sign-on?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can I still use foodpanda's services and app if I withdraw my consent for marketing purposes?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda process my personal data for sweepstakes if I refuse to grant my consent?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Will I see personalized contents and ads if I deactivate web-tracking on my browser?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda's restaurants and riders use my personal data for their own independent purposes?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can I participate in foodpanda user interviews without giving consent?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda receive my Google password when I log in using my Google account?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "How does foodpanda handle requests to correct incorrect stored data, and what actions might they take if they cannot fulfill the request?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "What happens when I submit a withdrawal of consent for my personal data, and might this impact foodpanda's ability to provide services?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "Can I object to foodpanda's direct marketing, and what does foodpanda do with my contact details once I make this objection?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "What happens if a fraud detection automated decision leads to a negative result for my foodpanda account, and how can I contest it?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "What steps does foodpanda take when I submit a sweepstake participation consent withdrawal, and which email address should I use for it?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "How are customer service phone calls stored by foodpanda, and what specific purposes are these recordings used for?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "What should I do if a foodpanda restaurant or rider contacts me without my prior consent, and who is accountable for such data access?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "multi_clause", "question": "What options do I have to opt out of foodpanda's customized newsletter communications, and how do they handle automated profiling for marketing?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "Can I request a paper copy of my foodpanda transaction history to be mailed to my home address?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "What is the exact commission percentage that foodpanda charges local restaurants on each order?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "Does foodpanda offer a monthly subscription loyalty program similar to Amazon Prime?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "What are the specific penalty fees foodpanda imposes on riders who arrive late for a delivery?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "Can I use cryptocurrency like Bitcoin to pay for my foodpanda orders in Pakistan?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "How many corporate employees does foodpanda Pakistan currently employ in its Lahore office?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "Are foodpanda delivery bags insulated to keep hot meals warm during transport?"}
+{"doc_id": "D15", "company": "foodpanda", "type": "unanswerable", "question": "What is the minimum order value required to qualify for free delivery on foodpanda?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "normal", "question": "Does SadaPay collect my date of birth when I download their mobile app?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "normal", "question": "What encryption protocols does SadaPay use on pages where they collect personal information?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "normal", "question": "How often does SadaPay commit to reviewing their privacy statement?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "normal", "question": "Can SadaPay share my information with law enforcement agencies?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "normal", "question": "Which regulatory body requires SadaPay to maintain customer records for 10 years?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "conditional", "question": "Can I object to SadaPay processing my credit information collected from third parties?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "conditional", "question": "Will SadaPay erase all the personal information they hold about me whenever I request it?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "conditional", "question": "Can SadaPay share my personal information with prospective business partners?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "conditional", "question": "Does SadaPay collect my geo-location data whenever I use their application?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "conditional", "question": "Can I request that SadaPay stop processing personal information that they collected based on my consent?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "multi_clause", "question": "How long is SadaPay allowed to keep my personal information after it is no longer required for legitimate purposes?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "multi_clause", "question": "What specific security measure does SadaPay use to protect my details if I leave my account open and unattended for a while?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "multi_clause", "question": "What happens to my personal information once it is no longer needed by SadaPay, and what governs this process?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "unanswerable", "question": "Can I pay my utility bills directly through the SadaPay mobile application?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "unanswerable", "question": "What are the specific interest rates offered on SadaPay savings pockets?"}
+{"doc_id": "D16", "company": "SadaPay", "type": "unanswerable", "question": "Does SadaPay charge a fee for international ATM withdrawals using their debit card?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Which company is the data controller of personal data processed under this privacy policy according to Spotify?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Can I use the 'Sign out everywhere' function on my account page to log out of Spotify in multiple places at once?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Does Spotify collect motion-generated or orientation-generated device sensor data if needed to provide features of the Spotify Service?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "What happens to Age Check Data immediately after your Age Check is complete at Spotify?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Does Spotify state that it never stores your full credit or debit card number for security reasons?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Can I remove a track from my playlist or an artist from my library to delete that audio content from Spotify?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Does Spotify require an in-app pop-up and device settings permission to use your precise location data?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Where can California residents find the notice required by the California Consumer Privacy Act regarding Spotify?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "What email address does Spotify provide for contacting their Data Protection Officer with questions about the policy?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Does Spotify allow users to control whether explicit-rated content can be played on their account via an Explicit Content setting?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Will Spotify disclose my personal data to academic researchers in an identifiable format or only in a pseudonymized format?"}
+{"doc_id": "D17", "company": "Spotify", "type": "normal", "question": "Can I exercise my right to opt out of tailored advertising through the 'Tailored Ads' setting on Spotify?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Will Spotify allow an authorized agent to make a privacy request on my behalf if they provide proof of authorization?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Can I view my recently played artists on my public profile on Spotify if my social settings allow it?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Will Spotify disclose my personal data to marketing partners by default if I am a user under the age of 18?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Can I use the Spotify Service as a minor if I have not reached the age of majority in my country?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Does Spotify process my precise location data whenever the app is open on my phone?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Will Spotify keep my streaming history forever even if my account gets deleted?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Can I use voice features on Spotify regardless of which market or country I am located in?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Will Spotify always fulfill a request to delete my personal data whenever I ask for it?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Does Spotify apply this privacy policy to Managed Accounts and Spotify Kids?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Can I receive tailored ads on Spotify if I have opted out of them?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Will Spotify collect personal data from children under the applicable Age Limit outside of Managed Accounts or Spotify Kids?"}
+{"doc_id": "D17", "company": "Spotify", "type": "conditional", "question": "Can I use messaging with other users on Spotify regardless of my market?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "What steps does Spotify take to verify my identity when I make an access request, and what happens if I do not have a Spotify account?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "How can I opt out of tailored advertising if I do not have a Spotify account, and what type of ads will I still receive afterward?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "What categories of personal data does Spotify collect when I sign up for an account, and what specific reasons might they ask for my street address?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "Who can see my profile information and playlists on Spotify by default, and how can I share this information on third-party services like social media?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "What data does Spotify collect from third-party advertising and marketing partners, and why do they disclose usage data to those partners?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "How does Spotify handle personal data retention after my account is deleted, and what are the limited purposes for keeping certain data?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "What options are available to control tailored advertising on Spotify, and how do those controls apply to third-party podcasts with inserted ads?"}
+{"doc_id": "D17", "company": "Spotify", "type": "multi_clause", "question": "What happens to young users' tailored advertising settings by default, and how are they notified when that behavior changes as they get older?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Can I link my Spotify account directly to my Apple Health app to sync my running cadence with my workout playlist?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Does Spotify offer a family plan discount for US residents who share the same household address?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Will Spotify refund my monthly subscription fee if I experience more than 48 hours of service downtime?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Can I transfer my custom playlist library from Spotify to a competing streaming music service like Tidal or Apple Music?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "How many physical offline songs am I allowed to download onto a single mobile device for playback without an internet connection?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Does Spotify charge an extra administrative fee when I update my billing credit card details through the account page?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Can I request that Spotify stream my music in lossless high-definition audio quality rather than standard compressed formats?"}
+{"doc_id": "D17", "company": "Spotify", "type": "unanswerable", "question": "Will Spotify notify me via text message every time a new album is released by an artist I follow?"}
+{"doc_id": "D18", "company": "Zong", "type": "normal", "question": "What happens to my personal information in Zong's business records after I stop being a customer?"}
+{"doc_id": "D18", "company": "Zong", "type": "normal", "question": "Does Zong use cookies to keep track of what I put in my shopping basket?"}
+{"doc_id": "D18", "company": "Zong", "type": "normal", "question": "Will Zong collect my location information to guide their international services?"}
+{"doc_id": "D18", "company": "Zong", "type": "normal", "question": "Where does Zong publish the mechanics and service charges for avoiding obnoxious calls and text messages?"}
+{"doc_id": "D18", "company": "Zong", "type": "conditional", "question": "Can Zong give my personal information to a third party without my permission?"}
+{"doc_id": "D18", "company": "Zong", "type": "conditional", "question": "Am I allowed to ask Zong to delete my personal information?"}
+{"doc_id": "D18", "company": "Zong", "type": "conditional", "question": "Will Zong notify me if they make material changes to their privacy policy?"}
+{"doc_id": "D18", "company": "Zong", "type": "conditional", "question": "Do I have to accept the terms of Zong's privacy policy just by browsing their website?"}
+{"doc_id": "D18", "company": "Zong", "type": "multi_clause", "question": "What specific types of personal details does Zong ask for, and where can I view that information online?"}
+{"doc_id": "D18", "company": "Zong", "type": "multi_clause", "question": "What specific categories of personal data does Zong collect from me, and what are the conditions under which they are allowed to share it with third parties?"}
+{"doc_id": "D18", "company": "Zong", "type": "unanswerable", "question": "How much does Zong charge per month for using the E Care Portal?"}
+{"doc_id": "D18", "company": "Zong", "type": "unanswerable", "question": "Can I transfer my Zong cellular service number to another family member?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "What is the minimum age requirement to register a member account on Airbnb?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Can I search for Airbnb listings using filters like travel destination and dates?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Does Airbnb own or control the listings and services offered on its platform?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "What laws will be used to interpret these terms if I live in Brazil?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Will I automatically get a full refund if I terminate my Airbnb account as a host and have confirmed bookings?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Does Airbnb translate some areas of its platform using Google?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "What happens to confirmed guest bookings if a guest decides to terminate their Airbnb account?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Are reviews left by members on Airbnb verified for accuracy by the company?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Can Airbnb change its service fees at any time?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Is Airbnb.org owned or controlled by Airbnb?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "What is the maximum number of listings a host is allowed to maintain per single accommodation?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "normal", "question": "Can I bring a pet to an Airbnb accommodation?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can Airbnb terminate my account without giving me prior notice?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Will Airbnb pay my share of arbitrator fees if I cannot afford them?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can a host on Airbnb charge additional fees outside of the platform?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can I have an arbitration hearing conducted in person rather than via video conference?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Does Airbnb allow hosts to collect fees or charges outside of the platform under any circumstances?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can I bring extra people to an Airbnb experience who were not included during the booking process?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Will Airbnb let me register a new account if my previous account was suspended or terminated by them?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can a host on Airbnb re-enter an accommodation during a guest's stay?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Are service fees charged by Airbnb refundable if I cancel a booking?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can I bring a minor guest to an Airbnb experience without being legally authorized?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can I pursue a legal claim against Airbnb in court in the United States if I live there?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "conditional", "question": "Can Airbnb terminate my account if I have not used it for a long time?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "What happens to my active bookings and payout if Airbnb cancels a reservation due to a member violation or major disruptive event?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "If I disagree with a fee change announced by Airbnb, what are my rights and how can I end my agreement?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "How does Airbnb handle the calculation and potential withholding of taxes from my host payouts?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "What specific steps must I take before initiating an arbitration against Airbnb, and what happens if I fail to comply?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "What are my responsibilities regarding guest taxes and local regulations when hosting an accommodation on Airbnb?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "If a host causes a cancellation or a reservation issue arises, how is my refund determined and processed?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "What rules apply to modifying an existing booking on Airbnb, and who is responsible for paying any resulting extra fees?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "multi_clause", "question": "How does Airbnb manage content that I upload to the platform, and what rights do I grant them over it?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "What is the exact percentage commission that Airbnb charges hosts for luxury villa bookings?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "How many days in advance do I need to notify Airbnb if I want to transfer my host account to a family member?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "Does Airbnb provide free airport shuttle vouchers for guests staying over seven nights?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "What is the phone number for Airbnb's 24-hour emergency customer support hotline in Europe?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "Can I pay for my Airbnb reservation using cryptocurrency like Bitcoin or Ethereum?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "What reward points program does Airbnb use for frequent travelers?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "Does Airbnb supply professional photography equipment to new hosts for their listings?"}
+{"doc_id": "D19", "company": "Airbnb", "type": "unanswerable", "question": "What is the minimum speed requirement for Wi-Fi in an Airbnb listing?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Can I use Amazon if I am located outside the United States?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Who handles legal process service for Amazon?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Will Amazon regularly review the reviews and comments I post?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Does Amazon take title to returned items before they arrive at the fulfillment center?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Is Amazon responsible for products sold by other businesses on their platform?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Does Amazon warrant that product descriptions on their site are completely error-free?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Can I serve a subpoena to Amazon by emailing it to their general customer support?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "What law governs the Amazon Conditions of Use regarding applicable federal law?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Are terms in English the ones that prevail if there is a conflict with a translated version on Amazon?"}
+{"doc_id": "D20", "company": "Amazon", "type": "normal", "question": "Can I use Amazon Software to develop large language models or machine learning technology?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Can minors use Amazon Services without a parent or guardian?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Will Amazon charge my credit card before an order enters the shipping process?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Can I sue Amazon in court instead of going to binding arbitration?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Does Amazon take title to items when a refund is issued without requiring a return?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Can Amazon update the Amazon Software without giving me prior notice?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "What happens if a product sold directly by Amazon is mispriced and the correct price is higher?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Are there any situations where personal injury disputes are governed by the law of a state other than Washington?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Can I use an autonomous agent to interact with Amazon Services without identifying it in the HTTP request?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Can I purchase alcohol on Amazon if I am under 21 years old?"}
+{"doc_id": "D20", "company": "Amazon", "type": "conditional", "question": "Will Amazon refund my shipping costs if my physical item is lost during delivery to the carrier?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What specific steps must I complete before initiating binding arbitration with Amazon for a dispute?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What happens to my arbitration or court options if 25 or more similar arbitration demands are filed within six months against Amazon?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What are my options for submitting an intellectual property infringement complaint to Amazon, and what alternative exists specifically for copyright claims?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What rules govern conflicts between Amazon's main Conditions of Use and other specific terms like Service Terms or open-source licenses?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What happens if the arbitrator decides I am precluded from bringing a specific claim against Amazon in arbitration?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What rights and licenses do I grant to Amazon when I post reviews or comments, and what warranties do I provide regarding that content?"}
+{"doc_id": "D20", "company": "Amazon", "type": "multi_clause", "question": "What restrictions apply to using Amazon Software, and what special rules apply if I am a U.S. Government end user?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "What is the exact percentage fee Amazon charges third-party sellers for listing electronic items?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "How many business days does it typically take for Amazon to process a refund back to my debit card?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "Can I transfer my Amazon Prime video subscription to a family member living in a different household?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "What is the phone number for Amazon customer service headquarters in Seattle?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "Are gift card balances eligible for a cash payout if my Amazon account is closed?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "What warehouse location processes my returned clothing items in Europe?"}
+{"doc_id": "D20", "company": "Amazon", "type": "unanswerable", "question": "Does Amazon offer a warranty on refurbished Kindle devices purchased through certified resellers?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "What is the minimum age requirement to create an Apple Account and use Apple's services independently?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "Can I use Apple's services and content for commercial purposes?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "How many devices can I have signed in with my Apple Account at the same time for any given service?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "What happens if a Content provider delivers fewer TV episodes than planned when I purchase a Season Pass on Apple?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "Will Apple charge me any financing charges or credit costs for Subscriptions that require a commitment to a specified number of billing periods?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "How many times am I allowed to burn an audio playlist of purchased music to disc for listening purposes?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "Are App Store search results ordered based on metadata provided by App Providers, customer engagement, and app popularity?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "What happens to Apps downloaded via Apple Arcade if my subscription ends?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "Can I belong to more than one Family at a time using Apple's Family Sharing?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "Do songs that I acquire directly from the iTunes Store count against my iCloud Music Library song upload limit?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "Is Apple Fitness+ intended to provide any professional medical advice?"}
+{"doc_id": "D21", "company": "Apple", "type": "normal", "question": "What is the maximum total liability Apple has to me for all damages under the Licensed Application End User License Agreement?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Will Apple charge my secondary payment method if my primary payment method fails?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Can I receive a refund if technical problems prevent or delay the delivery of Apple content?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Am I required to re-authenticate my account immediately after making an in-app purchase on Apple devices?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Can I view an Apple content rental on multiple devices at the same time?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Can I turn on Ask to Buy for a Family member after they turn eighteen or reach the age of majority?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Will Apple refund me for future monthly billing periods if I cancel a subscription that requires a commitment to a specified number of billing periods?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Can I transfer in-app purchases that are consumed during the use of an app, such as virtual gems, among different devices?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Will Apple charge me for a pre-ordered item before the content is actually delivered to me?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Can I change the Apple Account associated with my Family group at any time without restrictions?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Are all content types and services available to me when I travel outside of my Home Country?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Can I use Apple Music streams on multiple devices simultaneously with an Individual membership?"}
+{"doc_id": "D21", "company": "Apple", "type": "conditional", "question": "Will Apple refund or compensate me if my free trial for an individual Apple Subscription expires while I am subscribed to an Apple Bundle?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "What are the specific time limits and playback rules I must follow after starting to watch an Apple content rental?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "How far in advance of a subscription renewal or free trial ending will Apple charge me or require my cancellation?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "What are the rules and frequency limits regarding changing the Apple Account associated with a device or a Family group?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "Who is responsible for merchant of record duties, software maintenance, and support when I acquire a third-party app from the App Store?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "What restrictions apply to device limits and computer authorizations when signing into Apple services with my Apple Account?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "What happens to my access to iCloud Music Library content when my Apple Music membership ends, and what song upload limits apply?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "What governance rules and court jurisdictions apply to disputes under this Apple agreement depending on my country of citizenship?"}
+{"doc_id": "D21", "company": "Apple", "type": "multi_clause", "question": "What are the age requirements and parental roles for setting up an Apple Account as a minor versus organizing a Family Sharing group?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "Can I get a full cash refund if I accidentally purchase the wrong movie on Apple TV?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "What is the exact monthly subscription fee for an Apple One individual plan in the United States?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "How many offline downloaded songs can I store on my Apple Watch using Apple Music?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "Can I transfer ownership of my purchased Apple Music library and playlists to another person's account?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "What specific customer support phone number should I call to speak with an Apple billing representative?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "How many days in advance must I notify Apple before terminating my iCloud storage subscription?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "Are student discounts available for Apple Arcade subscriptions if I am enrolled in a university?"}
+{"doc_id": "D21", "company": "Apple", "type": "unanswerable", "question": "Can I use Apple Pay to make contactless purchases at physical retail grocery stores?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "What is the official registration number of Jade E Services Pakistan Pvt Limited, the company that owns and operates Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "Which email address should I write to if I want to report infringing content on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "In which city are the courts located that have exclusive jurisdiction over Daraz terms and conditions disputes?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "What happens to a rejected return item on Daraz if I fail to receive it after 3 delivery attempts?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "Are product prices listed on Daraz inclusive of GST?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "What kind of legal contract is formed for a sale on Daraz according to the platform terms?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "What age must a user be to independently confirm they can form legally binding contracts on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "Can promotional vouchers on Daraz be exchanged for cash in part or full?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "What is the email address provided by Daraz for handling claims against objectionable content?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "Does Daraz offer price matching for items sold by any seller on their website?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "Whose responsibility is it to pay all fees, costs, charges, and taxes associated with purchases made on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "normal", "question": "What happens to the ownership of any questions, reviews, comments, or suggestions submitted to Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Can Daraz change its Terms and Conditions without sending me prior individual notification?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Will Daraz replace my promotional voucher if it has expired?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Am I allowed to register more than once if I am signing up as a business entity on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Can a seller cancel my order on Daraz after I have received an order update?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Will Daraz be held responsible if there is a delay in fulfilling obligations due to causes beyond their reasonable control?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Can Daraz modify or terminate the operation of a promotional voucher without giving me advance notice?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Will my refund voucher from Daraz work if I attempt to redeem it from a different account?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Can Daraz terminate my account or invalidate my login details without providing any prior reason or notice?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Is a promotional voucher on Daraz valid for use during a special sale event?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Will Daraz assist in enforcing exclusive distribution or resale agreements made with manufacturers?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Can I update my account details online myself for any piece of information stored on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "conditional", "question": "Will Daraz guarantee that access to their site will be completely uninterrupted and error-free?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "What specific enforcement actions can Daraz take if I violate their rules, and do they have to give me prior warning?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "How are product prices displayed in my shopping cart handled regarding recent updates, and what happens if an item is mispriced?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "What are the rules regarding account registration quantities and household consumption limits on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "Can I use promotional vouchers multiple times on Daraz, and what general conditions must be met for them to work?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "What happens to my account if I fail to comply with Daraz's terms, and can they terminate my access without notice?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "What are the restrictions on using Daraz software or incorporating it into other programs, and what happens automatically if I breach these terms?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "Where must all payments and transactional agreements for Daraz purchases take place, and what is Daraz's liability regarding outside transactions?"}
+{"doc_id": "D22", "company": "Daraz", "type": "multi_clause", "question": "What information must I include when submitting a claim for objectionable content to Daraz, and what happens if I provide incomplete details?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "What is the exact commission percentage that Daraz charges third-party marketplace sellers on each sale?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "How many days does it take for a bank to credit a refunded amount back to my credit card on Daraz?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "What is the toll-free customer support phone number for Daraz in Pakistan?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "Can I schedule a specific exact hour for my Daraz delivery to arrive?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "What specific documents do I need to upload to verify my identity when creating a new Daraz buyer account?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "Does Daraz offer an international shipping service for customers outside of Pakistan?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "What is the maximum weight limit allowed for a single package shipped through Daraz logistics?"}
+{"doc_id": "D22", "company": "Daraz", "type": "unanswerable", "question": "How many loyalty reward points do I earn for every rupee spent on Daraz purchases?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "What currency are foodpanda prices quoted in?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Can I use alcoholic drink offers on the foodpanda platform?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Will foodpanda replace or refund orders that do not match my special instructions?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Does foodpanda guarantee that vendor-sold goods are free from allergens?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Can guests participating in a foodpanda Group Order cancel their individual items?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Do Minimum Order Value requirements apply to foodpanda Meal-For-One (MFO) orders?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Are delivery fees charged on every foodpanda order if I choose the Pick-Up option?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Will foodpanda provide donation receipts for meals donated through their Donate a Meal programme?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Are foodpanda rider tips refundable once an order has been successfully delivered?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "What happens if a vendor has already accepted my foodpanda online payment order and I decide to cancel it?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "Can foodpanda delivery riders require me to provide a unique 4-digit Delivery PIN upon order delivery?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "normal", "question": "What laws govern foodpanda's terms and any related disputes?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Can I cancel my foodpanda order and get a full refund after it has already been placed?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Can minors use the foodpanda platform if they don't have their own account?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Will foodpanda charge me a delivery fee if I have a valid discount voucher?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Can I use discount vouchers alongside Meal-For-One (MFO) orders on foodpanda?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Will foodpanda riders attempt to deliver restricted goods like tobacco without checking identification?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda dispose of my order if I am late picking it up in person?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Are foodpanda delivery riders allowed to receive a tip on cash-on-delivery orders?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Will foodpanda refund my rider tip if my order is cancelled before delivery?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Can I purchase weighed grocery items from foodpanda shops if their actual weight exceeds my selected weight?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Will foodpanda refund the price difference if the estimated price of a weighted grocery item is higher than its actual price?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Can foodpanda users under the age of 18 access and place orders on the platform?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "conditional", "question": "Are foodpanda reviews that are not linked to a confirmed order still published on the platform?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "What happens to my payment if a foodpanda Group Order contains an item that is out of stock during checkout?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "What steps does foodpanda take when a delivery fails because I am uncontactable, and will I still be charged?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "How does foodpanda handle price calculations and charges for weighed items when paying with a credit card versus cash-on-delivery?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "What happens to my cash-on-delivery payment method and delivery rights if I cancel an order after the foodpanda vendor has accepted it?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "Can foodpanda modify or terminate delivery programmes like Saver Delivery, and are they liable for any resulting vendor losses?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "What are the rules regarding voucher combination with other promotions on foodpanda, and how does the platform handle the voucher value if a qualified order is refunded?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "What happens if my foodpanda order fails to meet a vendor's Minimum Order Value, and what payment choices do I have?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "multi_clause", "question": "How are foodpanda delivery riders verified if they exhaust all standard PIN entry attempts, and what happens if a delivery fails due to incorrect address information?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "What is foodpanda's current corporate tax identification number in Pakistan?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "How many physical offices does Delivery Hero Pakistan operate in Lahore?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "What specific percentage discount do I get when subscribing to PandaPro for six months?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "Can I pay for my foodpanda order using cryptocurrency or Bitcoin?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "What is the exact commission rate foodpanda charges local restaurant vendors per meal?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "How much salary do foodpanda delivery riders earn per hour in Karachi?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "Can I transfer my foodpanda account balance to a bank account in the UK?"}
+{"doc_id": "D23", "company": "foodpanda", "type": "unanswerable", "question": "What is the telephone hotline number to speak directly with a foodpanda customer support agent?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "Where can I go on the Netflix website to update my payment methods?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "What is the recommended internet connection speed for streaming Ultra HD video quality on Netflix?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "What happens to an extra member's access if the account owner decides to change the beneficiary of the extra member account?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "Which country's laws govern the Netflix Terms of Use?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "Are Netflix subscription payments generally refundable according to the policy?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "What method does Netflix use to send account-related information and invoices?"}
+{"doc_id": "D24", "company": "Netflix", "type": "normal", "question": "How should I handle my Netflix account details and devices to prevent unauthorized users from gaining access?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Will I get my money back if I cancel my Netflix subscription in the middle of a billing period?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Can I watch downloaded offline Netflix titles while traveling in a foreign country?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Will Netflix let an extra member activate their account in a different country than where the account owner created theirs?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Can I use automated tools like web scrapers or spiders to access the Netflix service?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Will Netflix be held responsible if the streaming service goes down due to a power outage or a network failure caused by a third party?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Can I sign up for introductory promotional offers if my household already has an existing or recent Netflix account?"}
+{"doc_id": "D24", "company": "Netflix", "type": "conditional", "question": "Does an extra member keep their access to Netflix right away if the account owner removes the extra member feature from their subscription?"}
+{"doc_id": "D24", "company": "Netflix", "type": "multi_clause", "question": "What do I need to do if I want to cancel my Netflix subscription, and when will that cancellation actually take effect?"}
+{"doc_id": "D24", "company": "Netflix", "type": "multi_clause", "question": "What happens if a subscription payment fails because of insufficient funds, and can I still access the Netflix service in the meantime?"}
+{"doc_id": "D24", "company": "Netflix", "type": "multi_clause", "question": "If an account owner decides to remove the extra member feature, how long does the extra member keep access, and who gets charged for the subscription fees?"}
+{"doc_id": "D24", "company": "Netflix", "type": "multi_clause", "question": "What are the age requirements for creating a Netflix account, and how are minors allowed to use the service?"}
+{"doc_id": "D24", "company": "Netflix", "type": "unanswerable", "question": "What is the exact monthly fee for the Netflix Premium 4K plan in US dollars?"}
+{"doc_id": "D24", "company": "Netflix", "type": "unanswerable", "question": "How many separate user profiles am I allowed to create under a single standard Netflix account?"}
+{"doc_id": "D24", "company": "Netflix", "type": "unanswerable", "question": "Does Netflix offer a free trial period for new subscribers who sign up through a mobile app store?"}
+{"doc_id": "D24", "company": "Netflix", "type": "unanswerable", "question": "What customer service phone number can I call to speak directly with a Netflix support representative?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "What is the legal name of the entity that acts as the service provider for Spotify's terms in the United States?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "What minimum age must a user be to enter into Spotify's terms without parental consent?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Are trial periods for Spotify Paid Subscriptions provided free of charge or at a reduced rate?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Does Spotify guarantee that third-party applications and devices will always be compatible with its service?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Who retains ownership of the Spotify software applications and Content even after they are installed on a user's devices?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "What happens to a user's subscription once they purchase a Paid Subscription using a Code?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Can Spotify terminate a Brand Account if the representative is authorized to bind the brand?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Do users retain ownership of the User Content they post to the Spotify Service?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Is Feedback considered a type of User Content under Spotify's terms?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "What email address must users send their written pre-arbitration notice of a dispute to Spotify?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "Which arbitration administrator administers arbitrations between users and Spotify under these terms?"}
+{"doc_id": "D25", "company": "Spotify", "type": "normal", "question": "What is the maximum aggregate liability cap for all claims relating to the Spotify Service, third-party applications, or their content?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Will Spotify provide a prorated refund if a Paid Subscription is discontinued?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I get a refund or credit for partial subscription periods on Spotify?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Will Spotify be held financially liable or issue refunds if service outages are caused by external third parties or government authorities?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I use explicit content filtering features on Spotify to completely filter out all explicit material?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I bring a legal claim against Spotify years after discovering an issue?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can a Brand Account follow users and create shared playlists freely without restrictions?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can Spotify terminate a Paid Subscription before the end of the current billing cycle?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I participate in class action lawsuits against Spotify under these terms?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I have my dispute against Spotify heard in court instead of arbitration?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I reject a price change for my Spotify Paid Subscription after it takes effect?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Can I opt out of material changes made by Spotify to the Arbitration Agreement?"}
+{"doc_id": "D25", "company": "Spotify", "type": "conditional", "question": "Will Spotify always notify users via email before modifying their terms of service?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "What happens to my Spotify account when I cancel a Paid Subscription, and when does that change take effect?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "What governance rules and geographical jurisdiction apply if the Arbitration Agreement is completely invalidated?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "Who pays the administrative and arbitrator fees if an arbitration proceeding is initiated?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "What happens to remaining cases in a mass arbitration if the parties fail to resolve them after the second global mediation session?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "What are the specific requirements for sending a valid Pre-arbitration Notice of Dispute to Spotify?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "Which sections of Spotify's terms continue to survive even after the agreement is terminated?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "What steps must a Premium Subscriber take if they disagree with updated terms, and by what deadline?"}
+{"doc_id": "D25", "company": "Spotify", "type": "multi_clause", "question": "What specific entities are intended beneficiaries of Spotify's terms, and what enforcement rights do they have regarding warranties?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "What is the exact monthly subscription fee for a Spotify Family Plan in California?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "How many skip tracks am I allowed per hour on the free tier of Spotify?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "Can I download Spotify music files onto an Apple Watch for offline playback without the app?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "What is Spotify's customer service phone number for technical support in the UK?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "How many hours of free audiobooks are included with a standard individual Spotify subscription?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "Are student discounts applicable to users who are enrolled in high school rather than college?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "What percentage of streaming royalties does Spotify pay directly to independent artists per stream?"}
+{"doc_id": "D25", "company": "Spotify", "type": "unanswerable", "question": "Can I transfer my downloaded Spotify playlists to a traditional MP3 player via a USB cable?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "Can I use Uber if I live in Mainland China?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "Will Uber give me a receipt by email after a trip?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "What is the total liability limit that Uber has towards me for damages?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "Are tips required for third-party providers on Uber?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "What law governs Uber's terms by default?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "Can I assign or transfer my Uber account to another person?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "What is the minimum age required to create a user account on Uber?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "Do I need to pay for data network access when using Uber?"}
+{"doc_id": "D26", "company": "Uber", "type": "normal", "question": "Where are Uber's offices located?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can I have more than one Uber account?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Will Uber charge me a cancellation fee if I cancel my ride request?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can I use promotional codes for cash?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can Uber charge my secondary payment method on file?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can Uber disclose confidential details from mediation or arbitration proceedings to third parties?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can I use the Uber services for commercial purposes?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Will my Uber fares increase during times of high demand?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can I reverse engineer or decompile Uber's application?"}
+{"doc_id": "D26", "company": "Uber", "type": "conditional", "question": "Can I transfer or assign these terms to someone else?"}
+{"doc_id": "D26", "company": "Uber", "type": "multi_clause", "question": "What happens if a third-party driver reports that my ride caused damage to their vehicle that requires cleaning?"}
+{"doc_id": "D26", "company": "Uber", "type": "multi_clause", "question": "How are disputes between me and Uber supposed to be resolved initially and if that fails?"}
+{"doc_id": "D26", "company": "Uber", "type": "multi_clause", "question": "What happens to my account information if my primary payment method expires or becomes invalid?"}
+{"doc_id": "D26", "company": "Uber", "type": "multi_clause", "question": "Can I submit my own content to Uber, and what rights does Uber get over it?"}
+{"doc_id": "D26", "company": "Uber", "type": "multi_clause", "question": "What rules apply to supplemental terms if they conflict with Uber's general terms?"}
+{"doc_id": "D26", "company": "Uber", "type": "multi_clause", "question": "What happens if any provision of Uber's terms is found to be illegal or invalid under the law?"}
+{"doc_id": "D26", "company": "Uber", "type": "unanswerable", "question": "How much does Uber charge per kilometer for rides in Paris?"}
+{"doc_id": "D26", "company": "Uber", "type": "unanswerable", "question": "What is the exact monthly salary of Uber's CEO?"}
+{"doc_id": "D26", "company": "Uber", "type": "unanswerable", "question": "How can I apply to become an official employee driving for Uber?"}
+{"doc_id": "D26", "company": "Uber", "type": "unanswerable", "question": "What percentage of the ride fare does Uber take as a commission?"}
+{"doc_id": "D26", "company": "Uber", "type": "unanswerable", "question": "Are pets allowed to ride unaccompanied in an Uber vehicle?"}
+{"doc_id": "D26", "company": "Uber", "type": "unanswerable", "question": "What is the telephone number for Uber's customer support hotline?"}

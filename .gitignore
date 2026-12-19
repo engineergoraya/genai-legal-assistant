@@ -1,0 +1,25 @@
+# environment / secrets
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# large downloaded datasets (re-download with the scripts in phase1_transformers/data/)
+data/raw/lex_glue/
+data/raw/opp115/
+data/raw/legal_summarization/
+# our policy PDFs are small and are the RAG corpus: keep them in git
+!data/raw/policies/
+
+# generated artefacts that can be rebuilt
+data/processed/*.parquet
+phase2_rag/index/
+*.pt
+*.ckpt
+phase3_peft/adapter*/checkpoints/
+wandb/
+
+# Phase 1 logs (results/*/ is kept; checkpoints *.pt are ignored above)
+phase1_transformers/results/*.log

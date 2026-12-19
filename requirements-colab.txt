@@ -1,0 +1,6 @@
+# Extra packages for the GPU steps on Google Colab (T4). Install AFTER requirements.txt.
+# Colab already ships a CUDA build of torch; the notebooks skip reinstalling it.
+accelerate==1.16.0
+bitsandbytes==0.51.0
+peft==0.22.0
+trl==1.20.0

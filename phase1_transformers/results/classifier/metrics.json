@@ -1,0 +1,53 @@
+{
+ "test_accuracy": 0.9246,
+ "test_macro_f1": 0.9301,
+ "per_class": {
+  "Refund": {
+   "precision": 1.0,
+   "recall": 0.9444444444444444,
+   "f1-score": 0.9714285714285714,
+   "support": 36.0
+  },
+  "Privacy": {
+   "precision": 0.9186046511627907,
+   "recall": 0.9875,
+   "f1-score": 0.9518072289156626,
+   "support": 80.0
+  },
+  "Warranty": {
+   "precision": 0.9565217391304348,
+   "recall": 0.9565217391304348,
+   "f1-score": 0.9565217391304348,
+   "support": 69.0
+  },
+  "Liability": {
+   "precision": 0.9024390243902439,
+   "recall": 0.925,
+   "f1-score": 0.9135802469135802,
+   "support": 80.0
+  },
+  "Other": {
+   "precision": 0.8918918918918919,
+   "recall": 0.825,
+   "f1-score": 0.8571428571428571,
+   "support": 80.0
+  },
+  "accuracy": 0.9246376811594202,
+  "macro avg": {
+   "precision": 0.9338914613150722,
+   "recall": 0.9276932367149758,
+   "f1-score": 0.9300961287062213,
+   "support": 345.0
+  },
+  "weighted avg": {
+   "precision": 0.9247386823060699,
+   "recall": 0.9246376811594202,
+   "f1-score": 0.9239821890121639,
+   "support": 345.0
+  }
+ },
+ "params": 1421445,
+ "best_val_loss": 0.26475311375477095,
+ "epochs_run": 11,
+ "train_seconds": 91.7
+}

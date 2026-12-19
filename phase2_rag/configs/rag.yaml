@@ -1,0 +1,9 @@
+# Default Phase 2 configuration (the ablations override these from the command line).
+llm: Qwen/Qwen2.5-1.5B-Instruct
+embedder: bge            # bge = BAAI/bge-small-en-v1.5 ; minilm = all-MiniLM-L6-v2
+chunk_size: 256          # tokens (bge tokenizer)
+overlap: 32
+mode: hybrid             # dense | bm25 | hybrid (dense + BM25 with reciprocal rank fusion)
+top_k: 5
+threshold: 0.745          # best dense cosine below this -> "Insufficient evidence"; set by tune_threshold.py
+max_new_tokens: 400

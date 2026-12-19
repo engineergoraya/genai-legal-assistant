@@ -1,0 +1,16 @@
+{
+  "run": "retrieval_default",
+  "mode": "hybrid",
+  "k": 5,
+  "embedder": "bge",
+  "chunk_size": 256,
+  "overlap": 32,
+  "adapter": null,
+  "n_questions": 50,
+  "recall@1": 0.7237,
+  "recall@3": 0.9342,
+  "recall@5": 0.9737,
+  "mrr": 0.852,
+  "pre_llm_stop_negatives": 0.6667,
+  "pre_llm_stop_answerable": 0.0789
+}

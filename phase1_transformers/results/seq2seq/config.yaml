@@ -1,0 +1,21 @@
+init_from_lm: true
+model:
+  d_ff: 1024
+  d_model: 256
+  dropout: 0.2
+  max_src_len: 256
+  max_tgt_len: 64
+  n_dec_layers: 3
+  n_enc_layers: 3
+  n_heads: 4
+name: Seq2Seq
+seed: 42
+train:
+  batch_size: 16
+  epochs: 80
+  grad_clip: 1.0
+  lr: 0.0003
+  max_per_target: 2
+  patience: 10
+  warmup_ratio: 0.05
+  weight_decay: 0.05

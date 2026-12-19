@@ -1,0 +1,25 @@
+name: DecoderLM
+seed: 42
+model:
+  d_model: 256
+  n_layers: 4
+  n_heads: 4        # d_k = 64
+  d_ff: 1024
+  max_len: 128      # context window
+  dropout: 0.1
+train:
+  batch_size: 64    # 64 x 128 = 8,192 tokens per step
+  lr: 6.0e-4
+  weight_decay: 0.1
+  epochs: 6         # ~3 min/epoch on an M3 Pro CPU -> ~18 min; ~2 min on a Colab T4
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+  patience: 3
+generate:
+  max_new_tokens: 50
+  temperature: 0.8
+  top_k: 40
+  prompts:
+    - "you may return an item within"
+    - "we may share your personal information with"
+    - "this warranty does not cover"

@@ -1,0 +1,27 @@
+doc_id,file,company,doc_type,country,product_category,source_url,date_accessed,status,notes
+D01,Amazon Return Policy.pdf,Amazon,refund_return,US,general_merchandise,https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7,2026-12-19,ok,
+D02,Apple Refund Policy.pdf,Apple,refund_return,US,electronics,https://www.apple.com/shop/help/returns_refund,2026-12-19,ok,
+D03,Daraz Return Policy.pdf,Daraz,refund_return,PK,general_merchandise,https://www.daraz.pk/wow/i/pk/help/how-to-return,2026-12-19,ok,
+D04,RETURNS & EXCHANGES - hushpuppies.pdf,Hush Puppies,refund_return,PK,footwear,https://www.hushpuppies.com.pk/pages/returns-exchanges,2026-12-19,ok,
+D05,Returns and Exchange Policy - ideas.pdf,Gul Ahmed (Ideas),refund_return,PK,apparel,https://www.gulahmedshop.com/pages/returns-and-exchange-policy,2026-12-19,ok,
+D06,Return policies - IKEA.pdf,IKEA,refund_return,US,furniture,https://www.ikea.com/us/en/customer-service/returns-claims/,2026-12-19,ok,
+D07,Returns & Exchanges – J..pdf,J. (Junaid Jamshed),refund_return,PK,apparel,https://www.junaidjamshed.com/pages/returns-exchanges,2026-12-19,ok,
+D08,Return and Exchange Policy – Nishat FPS.pdf,Nishat Linen,refund_return,PK,apparel,https://nishatlinenfps.com/pages/return-and-exchange-policy,2026-12-19,ok,
+D09,exchange policies – Outfitters.pdf,Outfitters,refund_return,PK,apparel,https://outfitters.com.pk/pages/shopping-guide,2026-12-19,ok,shopping-guide FAQ; exchange/returns is one section
+D10,EXCHANGE & RETURN POLICY - sapphire.pdf,Sapphire,refund_return,PK,apparel,https://pk.sapphireonline.pk/pages/exchanges-return.html,2026-12-19,ok,
+D11,Apple iPhone Limited Warranty (US).md,Apple,warranty,US,smartphones,https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html,2026-12-19,ok,current version only (iOS-Warranty-Document-US-v1.6); also covers iPad/iPod/Apple TV/HomePod/Vision Pro; built by phase2_rag/curate_html.py
+D12,Apple Hardware Limited Warranty (US).md,Apple,warranty,US,laptops,https://www.apple.com/legal/warranty/products/warranty-us.html,2026-12-19,ok,current version only (Warranty-US-v1.5); Apple-branded hardware incl. Mac; built by phase2_rag/curate_html.py
+D13,Samsung Mobile Standard Limited Warranty (US).md,Samsung,warranty,US,smartphones,https://www.samsung.com/us/support/legal/LGL10000282/,2026-12-19,ok,Standard Limited Warranty section only (dispute/EULA/safety sections removed); built by phase2_rag/curate_html.py
+D14,Privacy Policy - daraz.pdf,Daraz,privacy,PK,e-commerce,https://pages.daraz.pk/wow/gcp/route/daraz/pk/upr/router,2026-12-19,ok,print footer shows a long redirect URL (query string dropped)
+D15,Privacy policy - foodpanda.pdf,foodpanda,privacy,PK,food_delivery,https://www.foodpanda.pk/contents/privacy.htm,2026-12-19,ok,
+D16,Privacy Policy - sadapay.pdf,SadaPay,privacy,PK,fintech,https://sadapay.pk/privacy,2026-12-19,ok,
+D17,Privacy Policy - Spotify.pdf,Spotify,privacy,US,music_streaming,https://www.spotify.com/us/legal/privacy-policy/,2026-12-19,ok,
+D18,ZonG Privacy Policy.pdf,Zong,privacy,PK,telecom,https://www.zong.com.pk/about-zong/privacy-policy,2026-12-19,ok,
+D19,"Airbnb Terms of Service (outside EEA, UK, AU).md",Airbnb,tos,INTL,travel_accommodation,https://www.airbnb.com/help/article/2908,2026-12-19,ok,INTL = version for users outside the EEA/UK/Australia (covers US and PK); built by phase2_rag/curate_html.py
+D20,Conditions of Use - Amazon Customer Service.pdf,Amazon,tos,US,e-commerce,https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM,2026-12-19,ok,
+D21,terms and condtions - Apple.pdf,Apple,tos,US,digital_media,https://www.apple.com/legal/internet-services/itunes/,2026-12-19,ok,Apple Media Services Terms
+D22,Terms and Conditions - Daraz.pdf,Daraz,tos,PK,e-commerce,https://www.daraz.pk/terms-conditions/,2026-12-19,ok,
+D23,Terms and conditions _ foodpanda.pdf,foodpanda,tos,PK,food_delivery,https://www.foodpanda.pk/contents/terms-and-conditions.htm,2026-12-19,ok,
+D24,Netflix Terms of Use.md,Netflix,tos,PK,video_streaming,https://help.netflix.com/legal/termsofuse,2026-12-19,ok,version served to a Pakistan connection (governed by Singapore law; last updated 2026-04-10); built by phase2_rag/curate_html.py
+D25,Terms and Conditions - Spotify.pdf,Spotify,tos,US,music_streaming,https://www.spotify.com/us/legal/end-user-agreement/,2026-12-19,ok,
+D26,General Terms of Use - uber.pdf,Uber,tos,PK,ride_hailing,https://www.uber.com/pk/en/legal/general-terms-of-use/,2026-12-19,ok,Pakistan jurisdiction selected

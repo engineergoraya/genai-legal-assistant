@@ -1,0 +1,8 @@
+{
+  "threshold": 0.745,
+  "answerable_kept": 0.9078947368421053,
+  "negatives_rejected": 0.8095238095238095,
+  "balanced_accuracy": 0.8587092731829574,
+  "n_answerable": 76,
+  "n_negative": 21
+}

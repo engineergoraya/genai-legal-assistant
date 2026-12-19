@@ -1,0 +1,91 @@
+# Per-document cleaning rules for ingest.py (browser-printed pages carry site menus).
+#   start / stop        : keep lines from the first line starting with `start` up to (not incl.) `stop`
+#   start_occurrence    : use the n-th match of `start` (skip a table of contents)
+#   drop_between        : [[from, to]] drop lines from `from` up to and including `to` (side menus)
+#   drop_lines          : regexes of single lines to drop
+#   plain_headings      : headings are plain short lines (same font as body)
+#   first_title         : title of the text before the first heading
+# global_drop_exact: site-menu lines dropped in every document (exact, whole-line match only)
+global_drop_exact: ["Search", "SEARCH", "MENU", "BAG", "Log in", "Sign up", "LOGIN", "SIGN UP", "Messages",
+  "Search in Daraz", "Offices", "Links", "Follow us", "Categories", "SAVE MORE ON APP", "SELL ON DARAZ",
+  "HELP & SUPPORT", "WOMAN", "MAN", "TEENS", "FRAGRANCE & BEAUTY", "I'll do this later", "Allow",
+  "Get updated with our latest collections.", "Click Allow to subscribe.", "Salt", "Women", "Men", "Women Men Salt",
+  "All Prepaid Orders!"]
+global_drop_regex: ["^🚚"]
+D01:
+  start: "Amazon Return Policy"
+  stop: "Was this information helpful?"
+  drop_between: [["‹ All Help Topics", "Submit"]]
+  drop_lines: ["^Submit$", "^Find more solutions$"]
+D02:
+  start: "Apple wants you to be thrilled"
+  stop: "We approximate your location"
+  drop_between: [["Choose a topic:", "Shopping Help"]]
+  first_title: "Returns and Refunds"
+D03:
+  start: "Free & Easy Returns Policy"
+  stop: "Popular Links"
+  drop_lines: ["^Search in Daraz$", "^Messages$"]
+D04:
+  start: "RETURNS & EXCHANGES"
+  stop: "JOINUS"
+D05:
+  start: "Returns and Exchange Policy"
+  stop: "Careers"
+  drop_lines: ["^Women Men Salt$", "^My account$", "^Login$", "^Create Account$", "^Account Info$",
+               "^Order History$", "^Order Tracking$"]
+D06:
+  start: "Return policy"
+  stop: "Join IKEA Family"
+D07:
+  stop: "SIGN UP FOR OUR NEWSLETTER"
+  first_title: "Returns & Exchanges"
+D08:
+  stop: "Get in touch"
+  first_title: "Section 1: Return and Exchange policy"
+D09:
+  start: "ARE PRICES THE SAME"
+  stop: "BE THE FIRST"
+  first_title: "Shopping Guide FAQ"
+D10:
+  start: "EXCHANGE & RETURN POLICY"
+  stop: "CONTACT US"
+D14:
+  start: "PRIVACY POLICY"
+  stop: "Customer Care"
+D15:
+  start: "PRIVACY POLICY"
+  stop: "Laos | Cambodia"
+  plain_headings: true
+D16:
+  start: "Privacy"
+  stop: "Schedule"
+D17:
+  start: "1. About this Policy"
+  start_occurrence: 2
+  stop: "© Spotify USA Inc."
+D18:
+  stop: "© ZONG"
+D20:
+  start: "Conditions of Use"
+  stop: "Was this information helpful?"
+  drop_between: [["‹ All Help Topics", "Submit"]]
+  drop_lines: ["^Submit$"]
+D21:
+  start: "Apple Media Services Terms and Conditions"
+  stop: "Apple Media Services"
+  stop_occurrence: 2
+  drop_between: [["TABLE OF CONTENTS", "T. MISC. TERMS"]]
+  first_title: "Apple Media Services Terms and Conditions"
+D22:
+  start: "Terms and Conditions"
+  stop: "Customer Care"
+D23:
+  start: "TERMS OF USE"
+  stop: "© foodpanda"
+D25:
+  start: "Spotify Terms of Use"
+  stop: "COMPANY"
+D26:
+  start: "Terms and Conditions"
+  stop: "Return to Legal Hub"

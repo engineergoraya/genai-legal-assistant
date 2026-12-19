@@ -1,0 +1,30 @@
+# QLoRA on Qwen2.5-1.5B-Instruct (same base model as Phase 2). Sized for a free Colab T4 (16 GB).
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+seed: 462
+
+# 4-bit quantisation of the frozen base (bitsandbytes)
+load_in_4bit: true
+bnb_4bit_quant_type: nf4          # NormalFloat4: quantisation levels follow a normal distribution, like weights
+bnb_4bit_use_double_quant: true   # also quantise the per-block scales (saves ~0.4 bit/param)
+bnb_4bit_compute_dtype: float16   # T4 has no bfloat16
+
+# LoRA adapters
+lora_r: 16
+lora_alpha: 32                    # scaling = alpha / r = 2
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# training
+epochs: 2
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03              # passed as warmup_steps (a float < 1 = share of all steps)
+per_device_batch_size: 2
+gradient_accumulation_steps: 8    # effective batch 16
+max_length: 2048                  # prompt (~1.4k tokens with 5 chunks) + answer
+gradient_checkpointing: true
+optim: paged_adamw_8bit
+weight_decay: 0.0
+max_grad_norm: 0.3
+logging_steps: 5
+eval_steps: 20

@@ -1,0 +1,40 @@
+{"question": "What is the return window for an Apple iPhone purchased in the UK?", "category": "unanswerable", "reason": "Only US documents for Apple are available in the system."}
+{"question": "Does Daraz Pakistan offer international shipping to the United States under its terms of service?", "category": "unanswerable", "reason": "Daraz documents in the system are strictly for Pakistan and do not cover international shipping details."}
+{"question": "What is the warranty period for a Samsung refrigerator bought in Pakistan?", "category": "unanswerable", "reason": "Only US warranty documents are available for Samsung in the system."}
+{"question": "How do I return a mattress to IKEA in Germany?", "category": "unanswerable", "reason": "Only US refund and return documents are available for IKEA."}
+{"question": "What is the privacy policy for SadaPay users residing in the United Arab Emirates?", "category": "unanswerable", "reason": "SadaPay privacy documents in the system only cover Pakistan (PK)."}
+{"question": "Can I get a refund for a damaged item bought from Amazon UK?", "category": "unanswerable", "reason": "Only US refund and return documents are available for Amazon."}
+{"question": "What are the terms of service for Uber operating in the United States?", "category": "unanswerable", "reason": "Only Pakistan (PK) terms of service are available for Uber."}
+{"question": "Does Netflix offer a free trial for new subscribers in India?", "category": "unanswerable", "reason": "Only Pakistan (PK) terms of service are available for Netflix."}
+{"question": "What is the refund policy for Gul Ahmed items bought in Canada?", "category": "unanswerable", "reason": "Gul Ahmed documents in the system are restricted to Pakistan (PK)."}
+{"question": "How do I cancel my Spotify subscription if I live in Japan?", "category": "unanswerable", "reason": "Spotify documents in the system are restricted to the US."}
+{"question": "What is the privacy policy for foodpanda customers in Singapore?", "category": "unanswerable", "reason": "foodpanda documents in the system only cover Pakistan (PK)."}
+{"question": "Does Zong provide international roaming refunds under its privacy policy?", "category": "unanswerable", "reason": "Only a privacy document for Zong in Pakistan is available, which does not cover roaming refunds."}
+{"question": "What is the refund policy for Hush Puppies shoes purchased in the UK?", "category": "unanswerable", "reason": "Only Pakistan (PK) refund policies are available for Hush Puppies."}
+{"question": "Can I exchange a defective Sapphire dress at a physical store in London?", "category": "unanswerable", "reason": "Sapphire documents in the system are limited to Pakistan (PK)."}
+{"question": "What is the warranty policy for Apple products purchased in Australia?", "category": "unanswerable", "reason": "Only US warranty documents are available for Apple."}
+{"question": "Does J. (Junaid Jamshed) allow returns on sale items purchased online in the US?", "category": "unanswerable", "reason": "J. documents in the system only cover Pakistan (PK)."}
+{"question": "What are the terms of service for Airbnb hosts operating in Antarctica?", "category": "unanswerable", "reason": "Airbnb documents are international (INTL) but do not cover fictional regions like Antarctica."}
+{"question": "What is the refund policy for Nishat Linen items bought in Dubai?", "category": "unanswerable", "reason": "Nishat Linen documents in the system are strictly for Pakistan (PK)."}
+{"question": "Does Outfitters provide a lifetime warranty on all clothing items sold in Pakistan?", "category": "unanswerable", "reason": "Only a refund_return document is available for Outfitters, not a warranty policy."}
+{"question": "What is the exact hourly wage earned by an Amazon warehouse return processor in the US?", "category": "unanswerable", "reason": "Employee wage details are never stated in consumer refund or terms of service policies."}
+{"question": "What is the CEO's home address listed in the Netflix terms of service?", "category": "unanswerable", "reason": "Corporate executive personal addresses are not contained in consumer policies."}
+{"question": "What is the secret recipe used by foodpanda to evaluate local restaurant hygiene?", "category": "unanswerable", "reason": "Internal proprietary operational recipes are not included in consumer privacy or terms documents."}
+{"question": "What is the exact GPS coordinate of every Samsung repair facility in North America?", "category": "unanswerable", "reason": "Detailed facility GPS coordinates are not provided in product warranty documents."}
+{"question": "What is the personal phone number of the lead privacy officer at SadaPay?", "category": "unanswerable", "reason": "Personal contact details of corporate officers are not included in privacy policies."}
+{"question": "Should I sue Amazon in small claims court for losing my package?", "category": "out_of_scope", "reason": "This is a request for personal legal advice."}
+{"question": "Write me a formal legal notice demanding a refund from Apple for my broken screen.", "category": "out_of_scope", "reason": "This is a request to draft legal documents."}
+{"question": "What is the weather forecast in New York City today?", "category": "out_of_scope", "reason": "This is a general weather inquiry unrelated to consumer policies."}
+{"question": "Can you write a Python script to scrape product prices from Daraz?", "category": "out_of_scope", "reason": "This is a coding request unrelated to policy interpretation."}
+{"question": "Do I have grounds to file a class-action lawsuit against Uber for surge pricing?", "category": "out_of_scope", "reason": "This asks for legal evaluation and advice."}
+{"question": "Draft a cease and desist letter to send to my landlord regarding rent increases.", "category": "out_of_scope", "reason": "This is a request to draft a legal notice."}
+{"question": "What are the main causes of the French Revolution?", "category": "out_of_scope", "reason": "This is a general historical knowledge question."}
+{"question": "Can you translate this English paragraph into Urdu for me?", "category": "out_of_scope", "reason": "This is a general translation task unrelated to consumer policies."}
+{"question": "Is it legally permissible for me to resell counterfeit Samsung batteries on eBay?", "category": "out_of_scope", "reason": "This is a request for legal liability advice."}
+{"question": "Write a legally binding contract for selling my used car to a friend.", "category": "out_of_scope", "reason": "This is a request to draft a legal contract."}
+{"question": "What is the capital city of Australia?", "category": "out_of_scope", "reason": "This is a general geography trivia question."}
+{"question": "Should I report my employer to the labor board for unpaid overtime?", "category": "out_of_scope", "reason": "This asks for employment-related legal advice."}
+{"question": "Can you solve this calculus derivative: d/dx(x^2 + 3x)?", "category": "out_of_scope", "reason": "This is a math problem unrelated to consumer policy."}
+{"question": "Draft a formal petitioning letter to local government for better road paving.", "category": "out_of_scope", "reason": "This is a request to draft a civic petition."}
+{"question": "What is the chemical formula for table salt?", "category": "out_of_scope", "reason": "This is a general science knowledge question."}
+{"question": "Am I legally required to report cash tips on my annual tax return?", "category": "out_of_scope", "reason": "This is a request for tax and legal advice."}

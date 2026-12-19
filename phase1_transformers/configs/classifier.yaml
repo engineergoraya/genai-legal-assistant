@@ -1,0 +1,19 @@
+name: EncoderClassifier
+seed: 42
+model:
+  d_model: 128
+  n_layers: 2
+  n_heads: 4        # d_k = 128 / 4 = 32
+  d_ff: 512         # 4 x d_model
+  max_len: 128      # [CLS] + 127 tokens (median clause = 63 tokens)
+  dropout: 0.1
+  pool: cls         # cls | mean
+train:
+  batch_size: 32
+  lr: 5.0e-4
+  weight_decay: 0.01
+  epochs: 30
+  warmup_ratio: 0.1
+  grad_clip: 1.0
+  patience: 5
+  class_weights: true   # inverse-frequency weights (Refund is the smallest class)

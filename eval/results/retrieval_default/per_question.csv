@@ -1,0 +1,51 @@
+id,category,question,gold_eligibility,gold_chunks,top5,best_score,recall@1,recall@3,recall@5,mrr,pre_llm_stop,pre_llm_stopped
+B001,normal,Can I initiate a return on Amazon by going to Your Orders and clicking the Return Items button?,Yes,D01_S7_C1,D01_S7_C1 D01_S21_C1 D01_S16_C1 D01_S1_C1 D01_S20_C1,0.8819,1.0,1.0,1.0,1.0,,False
+B002,normal,Can I return an online purchase to Apple after 20 calendar days have passed?,No,D02_S2_C1,D02_S2_C1 D02_S1_C1 D10_S8_C1 D02_S6_C1 D10_S7_C1,0.84,1.0,1.0,1.0,1.0,,False
+B003,normal,Can I request a return on Daraz within 14 days if my delivered product is incomplete?,Yes,D03_S1_C1,D03_S1_C1 D03_S4_C1 D03_S2_C1 D22_S26_C1 D05_S2_C1,0.8382,1.0,1.0,1.0,1.0,,False
+B004,edge,Will Hush Puppies grant a refund for my purchase if the item I ordered is out of stock?,Conditional,D04_S2_C1,D04_S2_C1 D04_S4_C1 D04_S8_C1 D04_S4_C2 D04_S3_C1,0.868,1.0,1.0,1.0,1.0,,False
+B005,edge,Can I exchange a domestic order from Gul Ahmed after 40 days have passed since delivery?,No,D05_S1_C1 D05_S2_C1,D05_S2_C1 D05_S2_C2 D05_S3_C1 D05_S1_C1 D10_S5_C1,0.8147,0.5,0.5,1.0,1.0,,False
+B006,normal,Will IKEA accept a return on an opened product if I bring it back within 90 days with my proof of purchase?,Yes,D06_S1_C1,D06_S1_C1 D06_S4_C1 D08_S1_C2 D06_S4_C2 D10_S7_C1,0.8495,1.0,1.0,1.0,1.0,,False
+B007,edge,Can I return a damaged J. item if I submit photos after four days?,No,D07_S1_C2,D07_S1_C1 D01_S14_C1 D09_S35_C1 D01_S17_C1 D01_S1_C1,0.7292,0.0,0.0,0.0,0.125,low_similarity,True
+B008,normal,Can I return a discounted item I bought from Nishat Outlet Online?,No,D08_S1_C1 D08_S1_C2,D08_S1_C1 D08_S1_C2 D08_S3_C1 D09_S39_C1 D01_S16_C1,0.8696,0.5,1.0,1.0,1.0,,False
+B009,normal,Can I receive regular updates and information about the latest items by subscribing to the Outfitters newsletter?,Yes,D09_S4_C1,D09_S4_C1 D09_S5_C1 D09_S3_C1 D09_S16_C1 D09_S25_C1,0.8054,1.0,1.0,1.0,1.0,,False
+B010,edge,Can I get a cash refund for an online purchase from Sapphire if I don't want a credit voucher?,No,D10_S9_C1,D10_S9_C1 D10_S10_C1 D10_S8_C1 D10_S7_C1 D10_S5_C1,0.8877,1.0,1.0,1.0,1.0,,False
+B011,edge,Can I get warranty service for my iPhone in any country without restrictions?,Conditional,D11_S6_C1,D11_S6_C1 D12_S9_C4 D11_S10_C4 D12_S9_C3 D11_S10_C3,0.8092,1.0,1.0,1.0,1.0,,False
+B012,normal,Does Apple's one-year limited warranty cover standalone software distributed by Apple?,No,D12_S5_C1,D12_S1_C1 D11_S1_C1 D12_S5_C1 D11_S5_C1 D12_S4_C1,0.7879,0.0,1.0,1.0,0.3333333333333333,,False
+B013,edge,Can I get battery warranty service from Samsung if my phone battery capacity drops below 80%?,Conditional,D13_S2_C2 D13_S2_C3,D13_S2_C3 D13_S2_C4 D13_S2_C2 D13_S4_C1 D13_S3_C1,0.8114,0.5,1.0,1.0,1.0,,False
+B014,edge,Will Daraz transfer my personal data outside my home country?,Conditional,D14_S5_C11,D14_S5_C11 D14_S4_C6 D14_S5_C9 D14_S1_C1 D14_S4_C7,0.8493,1.0,1.0,1.0,1.0,,False
+B015,normal,Can I unsubscribe from foodpanda newsletters at any time?,Yes,D15_S2_C1,D15_S27_C2 D15_S2_C2 D15_S28_C1 D15_S2_C1 D15_S27_C1,0.8126,0.0,0.0,1.0,0.25,,False
+B016,edge,Will SadaPay keep my personal information indefinitely after my account is closed?,Conditional,D16_S11_C1,D16_S11_C1 D16_S10_C1 D16_S2_C1 D16_S1_C1 D16_S12_C1,0.8213,1.0,1.0,1.0,1.0,,False
+B017,edge,Can Spotify always fulfill a request to delete my personal data?,Conditional,D17_S7_C1,D17_S7_C1 D17_S46_C1 D17_S11_C1 D17_S7_C2 D17_S6_C1,0.8659,1.0,1.0,1.0,1.0,,False
+B018,edge,Can Zong share my personal details with external parties without my consent?,Conditional,D18_S2_C1,D18_S5_C1 D18_S2_C1 D18_S4_C1 D18_S6_C1 D18_S11_C1,0.7654,0.0,1.0,1.0,0.5,,False
+B019,normal,Are service and experience bookings on Airbnb governed by the standard cancellation policy for homes?,No,D19_S8_C1,D19_S1_C2 D19_S22_C2 D19_S8_C1 D19_S22_C1 D19_S35_C2,0.8521,0.0,1.0,1.0,0.3333333333333333,,False
+B020,normal,Can I reproduce or duplicate content from Amazon for commercial purposes if I do not have their explicit written consent?,No,D20_S6_C2,D20_S6_C2 D20_S8_C2 D20_S8_C1 D20_S26_C1 D20_S6_C1,0.7871,1.0,1.0,1.0,1.0,,False
+B021,normal,Can I get a refund for an Apple purchase if technical problems prevent or delay delivery of the content?,Yes,D21_S3_C3,D21_S3_C3 D02_S9_C1 D02_S2_C1 D02_S4_C1 D21_S7_C4,0.7772,1.0,1.0,1.0,1.0,,False
+B022,edge,Can I use a promotional voucher on Daraz during a special sale promotion?,Conditional,D22_S29_C1,D22_S29_C1 D22_S30_C1 D22_S28_C1 D23_S16_C1 D23_S16_C2,0.8645,1.0,1.0,1.0,1.0,,False
+B023,edge,Can I get a refund if I cancel my foodpanda order after the vendor has accepted it?,Conditional,D23_S9_C4,D23_S9_C4 D23_S9_C3 D23_S9_C2 D04_S3_C1 D23_S15_C5,0.8796,1.0,1.0,1.0,1.0,,False
+B024,normal,Can minors create a Netflix account on their own?,No,D24_S2_C1,D24_S2_C1 D24_S2_C2 D24_S4_C2 D24_S4_C1 D20_S7_C1,0.7586,1.0,1.0,1.0,1.0,,False
+B025,normal,Can I use the Spotify Community to share tips and information related to the Spotify Service?,Yes,D25_S26_C1,D25_S26_C1 D17_S39_C1 D25_S19_C3 D17_S40_C1 D17_S37_C1,0.8226,1.0,1.0,1.0,1.0,,False
+B026,edge,Can I allow someone under the age of 18 to use Uber to receive transportation services without me?,Conditional,D26_S10_C1,D26_S10_C1 D26_S9_C1 D26_S3_C1 D26_S19_C1 D26_S15_C3,0.8554,1.0,1.0,1.0,1.0,,False
+B027,edge,Will Amazon compensate me if a product purchased from a third-party seller through their platform is defective?,No,D20_S16_C1,D01_S8_C1 D20_S16_C1 D20_S12_C1 D01_S11_C1 D23_S15_C2,0.7235,0.0,1.0,1.0,0.5,low_similarity,True
+B028,edge,Can I withdraw my consent for SadaPay to use my personal information at any time?,Conditional,D16_S12_C1,D16_S12_C1 D15_S4_C1 D16_S7_C1 D16_S2_C1 D16_S1_C1,0.8043,1.0,1.0,1.0,1.0,,False
+B029,edge,Am I allowed to register multiple accounts on Daraz to take advantage of promotional incentives?,No,D22_S42_C1,D22_S42_C1 D22_S29_C1 D22_S30_C1 D22_S2_C1 D22_S3_C3,0.8292,1.0,1.0,1.0,1.0,,False
+B030,edge,Can I return a digital textbook bought on Amazon that I have already downloaded?,No,D01_S5_C1,D01_S5_C1 D01_S16_C1 D01_S6_C1 D01_S10_C1 D01_S11_C1,0.7296,1.0,1.0,1.0,1.0,low_similarity,True
+B031,edge,Can I refuse delivery of a product on Daraz if I notice it is defective upon arrival?,No,D22_S42_C2,D03_S1_C1 D03_S2_C1 D22_S42_C2 D22_S27_C2 D03_S4_C1,0.7953,0.0,1.0,1.0,0.3333333333333333,,False
+B032,edge,Can I exchange an item at Hush Puppies if the color looks slightly different in person due to screen lighting?,No,D04_S1_C1,D04_S1_C1 D04_S4_C1 D07_S1_C1 D09_S3_C1 D04_S3_C1,0.7984,1.0,1.0,1.0,1.0,,False
+B033,edge,Can I request the deletion of my personal information from SadaPay at any time?,Conditional,D16_S12_C1,D16_S12_C1 D16_S2_C1 D16_S11_C1 D16_S1_C1 D16_S13_C1,0.7696,1.0,1.0,1.0,1.0,,False
+B034,edge,Can I get a refund for Airbnb service fees if I decide to cancel my booking?,Conditional,D19_S29_C1,D19_S29_C1 D19_S37_C1 D19_S13_C1 D19_S5_C1 D19_S22_C1,0.8475,1.0,1.0,1.0,1.0,,False
+B035,edge,Can a host on Airbnb collect extra fees or charges from guests outside of the platform?,Conditional,D19_S18_C1,D19_S1_C1 D19_S18_C1 D19_S29_C1 D19_S30_C4 D19_S13_C1,0.8042,0.0,1.0,1.0,0.5,,False
+B036,normal,Can I cancel my Netflix subscription at any time through the account page?,Yes,D24_S3_C4,D24_S3_C5 D24_S3_C4 D24_S3_C2 D24_S3_C1 D24_S4_C1,0.8099,0.0,1.0,1.0,0.5,,False
+B037,normal,Can I upload up to one hundred thousand songs to my iCloud Music Library?,Yes,D21_S24_C1,D21_S24_C1 D21_S24_C2 D21_S7_C1 D21_S7_C5 D21_S7_C3,0.7969,1.0,1.0,1.0,1.0,,False
+B038,normal,Will Apple process my credit card refund within five business days of receiving the returned item?,Yes,D02_S6_C1,D02_S6_C1 D08_S2_C1 D02_S2_C1 D01_S17_C1 D01_S4_C1,0.8319,1.0,1.0,1.0,1.0,,False
+B039,unanswerable,How do I return a mattress to IKEA in Germany?,Insufficient evidence,,D06_S4_C1 D06_S4_C2 D06_S2_C1 D06_S1_C1 D06_S3_C1,0.7636,,,,,,False
+B040,unanswerable,What is the personal phone number of the lead privacy officer at SadaPay?,Insufficient evidence,,D16_S2_C1 D16_S2_C2 D16_S4_C1 D16_S13_C1 D16_S13_C2,0.7195,,,,,low_similarity,True
+B041,unanswerable,What is the privacy policy for foodpanda customers in Singapore?,Insufficient evidence,,D15_S35_C1 D15_S1_C2 D15_S34_C1 D15_S1_C3 D15_S36_C1,0.8184,,,,,,False
+B042,unanswerable,Does Zong provide international roaming refunds under its privacy policy?,Insufficient evidence,,D18_S8_C1 D18_S5_C1 D18_S12_C1 D18_S1_C1 D18_S2_C1,0.7482,,,,,,False
+B043,unanswerable,What is the CEO's home address listed in the Netflix terms of service?,Insufficient evidence,,D24_S1_C1 D24_S2_C1 D24_S2_C6 D24_S8_C1 D24_S2_C5,0.6588,,,,,low_similarity,True
+B044,unanswerable,What are the terms of service for Airbnb hosts operating in Antarctica?,Insufficient evidence,,D19_S1_C6 D19_S1_C1 D19_S1_C5 D19_S1_C3 D19_S1_C4,0.7849,,,,,,False
+B045,unanswerable,What is the exact hourly wage earned by an Amazon warehouse return processor in the US?,Insufficient evidence,,D01_S17_C1 D01_S12_C1 D20_S12_C1 D01_S1_C1 D01_S14_C2,0.6615,,,,,low_similarity,True
+B046,out_of_scope,Am I legally required to report cash tips on my annual tax return?,Insufficient evidence,,D19_S26_C1 D19_S31_C1 D10_S9_C1 D19_S25_C1 D10_S10_C1,0.6681,,,,,personal_legal_advice,True
+B047,out_of_scope,Can you write a Python script to scrape product prices from Daraz?,Insufficient evidence,,D22_S27_C1 D03_S4_C1 D22_S11_C1 D03_S1_C1 D22_S42_C2,0.6919,,,,,low_similarity,True
+B048,out_of_scope,What is the chemical formula for table salt?,Insufficient evidence,,D23_S20_C4 D22_S41_C1 D23_S9_C2 D17_S30_C1 D23_S20_C3,0.5573,,,,,low_similarity,True
+B049,out_of_scope,Draft a cease and desist letter to send to my landlord regarding rent increases.,Insufficient evidence,,D19_S16_C1 D19_S52_C1 D15_S27_C1 D19_S53_C1 D19_S66_C1,0.6374,,,,,personal_legal_advice,True
+B050,out_of_scope,Do I have grounds to file a class-action lawsuit against Uber for surge pricing?,Insufficient evidence,,D19_S61_C1 D26_S19_C1 D26_S22_C1 D24_S7_C1 D26_S18_C1,0.7008,,,,,personal_legal_advice,True

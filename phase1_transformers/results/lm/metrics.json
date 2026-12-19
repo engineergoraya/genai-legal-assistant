@@ -1,0 +1,12 @@
+{
+ "val_loss": 3.325805147488912,
+ "val_perplexity": 27.82,
+ "uniform_baseline_perplexity": 8000,
+ "params": 5207552,
+ "train_tokens": 1805226,
+ "epochs_run": 6,
+ "train_seconds": 1051.8,
+ "causal_check_max_diff": 0.0,
+ "ppl_real": 338.93,
+ "ppl_shuffled": 2243.35
+}
