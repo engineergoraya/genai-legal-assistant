@@ -18,15 +18,17 @@ from pathlib import Path
 
 import torch
 import yaml
-from datasets import load_dataset
+from datasets import Dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "phase3_peft" / "data"
 
 
 def count_trainable(model):
+    """bitsandbytes packs two 4-bit weights into one uint8 element (Params4bit), so numel() of a quantised
+    weight is half its real parameter count -> count those twice to report the true model size."""
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    total = sum(p.numel() for p in model.parameters())
+    total = sum(p.numel() * (2 if type(p).__name__ == "Params4bit" else 1) for p in model.parameters())
     return trainable, total
 
 
@@ -114,9 +116,13 @@ def main():
     print(f"trainable params: {trainable:,} / {total:,} = {100 * trainable / total:.3f} %")
 
     # ---- data: {"prompt": [system, user], "completion": [assistant]}  -> loss on completion only
+    # read each split on its own and keep only the 2 training columns: val.jsonl carries extra review
+    # fields ("verified") that train.jsonl does not, and one json load of both files would fail on that
     data = Path(args.data)
-    ds = load_dataset("json", data_files={"train": str(data / "train.jsonl"), "val": str(data / "val.jsonl")})
-    ds = ds.select_columns(["prompt", "completion"])
+    ds = {}
+    for split in ("train", "val"):
+        rows = [json.loads(line) for line in open(data / f"{split}.jsonl")]
+        ds[split] = Dataset.from_list([{"prompt": r["prompt"], "completion": r["completion"]} for r in rows])
 
     sft = SFTConfig(
         output_dir=str(out / "checkpoints"), num_train_epochs=cfg["epochs"], max_steps=args.max_steps,
