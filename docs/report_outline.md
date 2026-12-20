@@ -156,7 +156,7 @@ For 4 pages: drop Fig. 3 and Fig. 5, merge Tables IV and V, and cut Related Work
   - citations must be in the context (6 dropped);
   - benchmark-overlap filter: cosine ≥ 0.92 or lexical ≥ 0.80, 30 dropped, closest kept cosine 0.919 (`phase3_peft/data/report.md`).
 - **Loss masking:** loss only on the answer JSON, 119 of 1,510 tokens in the logged example (`completion_only_loss`).
-- **Validation split:** 71 rows for hand-checking. **[CHECK]** hand-verified count is currently 5/71 (4 labels corrected, see `phase3_peft/data/val_review_log.json`) (handout: "manually verify a validation split"). Must be done before submitting.
+- **Validation split:** 71/71 hand-verified (handout: "manually verify a validation split"). The review corrected 4 of 71 LLM-drafted labels (5.6%) and reworded 1 answer; notes in `phase3_peft/data/val_review_log.json`. Quote the 5.6% as an estimate of the drafting pipeline's label error rate.
 - **Loss curve:** train loss 0.47 → 0.16; val loss 0.256 / 0.227 / 0.226 at steps 20 / 40 / 60. It flattened in epoch 2, so we did not train longer.
 
 ## VII. Evaluation

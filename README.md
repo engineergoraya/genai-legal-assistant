@@ -2,7 +2,7 @@
 
 An assistant that answers consumer questions about Terms of Service, refund/return policies, warranties and privacy policies. It returns a structured eligibility verdict (`Yes / No / Conditional / Insufficient evidence`) and cites the exact policy chunk it relied on.
 
-> Status: **all milestones done (M0–M5)**. Remaining human tasks: hand-verify the benchmark and the Phase 3 val split (`eval/review_priority.md` says which rows to check first), write the report from `docs/report_outline.md`, and record the two videos.
+> Status: **all milestones done (M0–M5)**. Remaining human tasks: hand-verify the 50-question benchmark (`eval/review_priority.md` says which rows to check first), write the report from `docs/report_outline.md`, and record the two videos.
 
 ## Results at a glance
 
@@ -16,7 +16,7 @@ An assistant that answers consumer questions about Terms of Service, refund/retu
 | Phase 3 QLoRA on the benchmark | correct refusals 0.75 → 0.92, citation precision 0.83 → 0.91, contradicted claims 10.5% → 2.2%, judge faithfulness 4.17 → 4.60 (p = 0.085), eligibility 0.50 → 0.53 (p = 0.45) | `eval/results/base_vs_lora.md` |
 | Phase 3 QLoRA on the held-out val split | 0.59 → 0.82 (p = 0.0001) | `eval/results/val_split_eval.json` |
 
-Benchmark and val labels were LLM-drafted and auto-checked; hand verification is still pending (`verified: false`), so treat all generation numbers as provisional.
+Labels were LLM-drafted and auto-checked. The Phase 3 val split is hand-verified (71/71; 4 labels corrected). The 50-question benchmark is not yet (`verified: false`), so treat the benchmark generation numbers as provisional.
 
 ## Repository layout
 ```

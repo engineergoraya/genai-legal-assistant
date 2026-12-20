@@ -62,7 +62,7 @@ Mean 4.17 (base) vs 4.60 (LoRA); LoRA scored higher on 7 answers, lower on 4. Wi
 
 ## Held-out Phase 3 val split (71 examples, same prompts as training, adapter on vs off)
 
-Retrieval is fixed (each example stores its pipeline prompt), so this isolates the generator. Labels are LLM-drafted and cross-checked; 5 of 71 hand-verified (`phase3_peft/review_val.py`).
+Retrieval is fixed (each example stores its pipeline prompt), so this isolates the generator. Labels are LLM-drafted and cross-checked; 71 of 71 hand-verified (`phase3_peft/review_val.py`).
 
 | gold label            | base   | lora   |
 |:----------------------|:-------|:-------|

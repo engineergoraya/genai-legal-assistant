@@ -187,7 +187,7 @@ Outputs:
 | Yes | 24/27 | 25/27 |
 | Conditional | 0/9 | 2/9 |
 
-17 fixed and 1 broken (McNemar p = 0.0001): significant. Counts are after the first hand-review pass (5 rows verified, 4 labels corrected); accuracy did not change.
+17 fixed and 1 broken (McNemar p = 0.0001): significant. All 71 val labels are hand-verified; the review corrected 4 labels and reworded 1 answer, and accuracy did not change.
 
 **What this means, as the report should say it:**
 1. The adapter clearly learned the task format and **when to refuse**. Unanswerable refusals rose, citations got more precise, and NLI-contradicted claims fell from 10.5% to 2.2%.

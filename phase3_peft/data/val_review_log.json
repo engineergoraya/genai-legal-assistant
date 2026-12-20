@@ -1,19 +1,223 @@
 {
   "n_val": 71,
-  "n_verified": 5,
-  "n_changed": 5,
-  "changed_ids": [
-    "val0007",
-    "val0043",
-    "val0045",
-    "val0050",
-    "val0060"
-  ],
+  "n_verified": 71,
+  "n_changed": 0,
+  "changed_ids": [],
   "verified": [
+    {
+      "id": "val0000",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0001",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0002",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0003",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0004",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0005",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0006",
+      "reviewer": "goraya",
+      "notes": ""
+    },
     {
       "id": "val0007",
       "reviewer": "goraya",
       "notes": "Label Yes -> No: opted-out users get less relevant (non-tailored) ads."
+    },
+    {
+      "id": "val0008",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0009",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0010",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0011",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0012",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0013",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0014",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0015",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0016",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0017",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0018",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0019",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0020",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0021",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0022",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0023",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0024",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0025",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0026",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0027",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0028",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0029",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0030",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0031",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0032",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0033",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0034",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0035",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0036",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0037",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0038",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0039",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0040",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0041",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0042",
+      "reviewer": "goraya",
+      "notes": ""
     },
     {
       "id": "val0043",
@@ -21,9 +225,34 @@
       "notes": "Label Conditional -> Yes: both facts are stated outright in D24_S4_C1 (3.1, 3.2)."
     },
     {
+      "id": "val0044",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
       "id": "val0045",
       "reviewer": "goraya",
       "notes": "Label No -> Insufficient evidence: cited chunk D06_S2_C1 does not mention countertops (wrong citation)."
+    },
+    {
+      "id": "val0046",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0047",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0048",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0049",
+      "reviewer": "goraya",
+      "notes": ""
     },
     {
       "id": "val0050",
@@ -31,9 +260,104 @@
       "notes": "Answer reworded: the original garbled the rule; label No unchanged."
     },
     {
+      "id": "val0051",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0052",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0053",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0054",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0055",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0056",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0057",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0058",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0059",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
       "id": "val0060",
       "reviewer": "goraya",
       "notes": "Label Yes -> No: answer and text say exchange returns are free via Leopards Courier."
+    },
+    {
+      "id": "val0061",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0062",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0063",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0064",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0065",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0066",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0067",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0068",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0069",
+      "reviewer": "goraya",
+      "notes": ""
+    },
+    {
+      "id": "val0070",
+      "reviewer": "goraya",
+      "notes": ""
     }
   ],
   "errors": []
