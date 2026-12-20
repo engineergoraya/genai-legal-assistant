@@ -110,26 +110,91 @@ def confusion_pair(dfs, path):
     plt.close(fig)
 
 
+ANSWERABLE = ("normal", "edge")
+
+
+def outcome(df):
+    """Correct outcome per question: the eligibility label for answerable questions,
+    the right refusal for out-of-scope / unanswerable ones."""
+    df = df.copy()
+    df["outcome_correct"] = [bool(r.elig_correct) if r.category in ANSWERABLE else bool(r.fallback_correct)
+                             for r in df.itertuples()]
+    return df
+
+
 def flips(base, lora):
-    m = base.merge(lora, on="id", suffixes=("_base", "_lora"))
+    m = outcome(base).merge(outcome(lora), on="id", suffixes=("_base", "_lora"))
     out = []
     for _, r in m.iterrows():
-        b, l = bool(r.elig_correct_base), bool(r.elig_correct_lora)
+        b, l = r.outcome_correct_base, r.outcome_correct_lora
         if b != l:
-            out.append({"id": r.id, "category": r.category_base, "gold": r.gold_eligibility_base,
-                        "base": r.pred_eligibility_base, "lora": r.pred_eligibility_lora,
-                        "change": "fixed by LoRA" if l else "broken by LoRA",
-                        "question": r.question_base})
+            show = lambda x: x if isinstance(x, str) else "-"                       # noqa: E731
+            pred = lambda e, f: f"refused ({f})" if isinstance(f, str) else show(e)  # noqa: E731
+            out.append({"id": r.id, "category": r.category_base,
+                        "gold": "refuse" if r.category_base not in ANSWERABLE else r.gold_eligibility_base,
+                        "base": pred(r.pred_eligibility_base, r.fallback_base),
+                        "lora": pred(r.pred_eligibility_lora, r.fallback_lora),
+                        "change": "fixed by LoRA" if l else "broken by LoRA", "question": r.question_base})
     return pd.DataFrame(out)
+
+
+def mcnemar_p(fixed, broken):
+    """Exact two-sided McNemar test on the discordant questions (binomial, p = 0.5)."""
+    from math import comb
+    n, k = fixed + broken, min(fixed, broken)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
 
 
 def by_category(dfs):
     rows = []
     for name, df in dfs.items():
-        g = df.groupby("category").elig_correct.agg(["sum", "count"])
+        g = outcome(df).groupby("category").outcome_correct.agg(["sum", "count"])
         for cat, r in g.iterrows():
-            rows.append({"run": name, "category": cat, "eligibility": f"{int(r['sum'])}/{int(r['count'])}"})
-    return pd.DataFrame(rows).pivot(index="category", columns="run", values="eligibility")
+            what = "eligibility" if cat in ANSWERABLE else "correct refusal"
+            rows.append({"run": name, "category": f"{cat} ({what})", "v": f"{int(r['sum'])}/{int(r['count'])}"})
+    return pd.DataFrame(rows).pivot(index="category", columns="run", values="v")
+
+
+def by_gold_label(dfs):
+    rows = []
+    for name, df in dfs.items():
+        a = df[df.category.isin(ANSWERABLE)]
+        for lab in LABELS:
+            sub = a[a.gold_eligibility == lab]
+            if len(sub):
+                rows.append({"run": name, "gold label": lab, "v": f"{int(sub.elig_correct.sum())}/{len(sub)}"})
+    return pd.DataFrame(rows).pivot(index="gold label", columns="run", values="v").reindex(
+        [l for l in LABELS if l in {r["gold label"] for r in rows}])
+
+
+def n_verified():
+    f = ROOT / "phase3_peft" / "data" / "val.jsonl"
+    return sum(bool(json.loads(l).get("verified")) for l in open(f)) if f.exists() else 0
+
+
+def val_split_section():
+    """Adds phase3_peft/eval_val.py results (held-out val split, adapter on/off) if they exist."""
+    f = RES / "val_split_eval.json"
+    if not f.exists():
+        return []
+    d = json.loads(f.read_text())
+    if not {"base", "lora"} <= set(d["runs"]):
+        return []
+    b, l = d["runs"]["base"], d["runs"]["lora"]
+    ok_b = {p["id"]: p["pred"] == p["gold"] for p in b["predictions"]}
+    ok_l = {p["id"]: p["pred"] == p["gold"] for p in l["predictions"]}
+    fixed = sum(ok_l[i] and not ok_b[i] for i in ok_b)
+    broken = sum(ok_b[i] and not ok_l[i] for i in ok_b)
+    rows = [{"gold label": k, "base": b["per_label"][k], "lora": l["per_label"].get(k, "-")} for k in b["per_label"]]
+    rows.append({"gold label": "**all**", "base": f"{b['accuracy']:.3f}", "lora": f"{l['accuracy']:.3f}"})
+    return ["", f"## Held-out Phase 3 val split ({d['n']} examples, same prompts as training, adapter on vs off)", "",
+            "Retrieval is fixed (each example stores its pipeline prompt), so this isolates the generator. "
+            f"Labels are LLM-drafted and cross-checked; {n_verified()} of {d['n']} hand-verified "
+            "(`phase3_peft/review_val.py`).", "",
+            pd.DataFrame(rows).to_markdown(index=False), "",
+            f"Flips: {fixed} fixed, {broken} broken; exact McNemar p = {mcnemar_p(fixed, broken):.4f}."]
 
 
 def main():
@@ -159,19 +224,29 @@ def main():
 
     fixed = int((fl.change == "fixed by LoRA").sum()) if len(fl) else 0
     broken = len(fl) - fixed
+    p = mcnemar_p(fixed, broken)
+    lab = by_gold_label(dfs)
     run_list = ", ".join(f"`{r}` (adapter: {summaries[r].get('adapter')})" for r in runs)
     md = ["# Base vs QLoRA", "",
           f"Runs: {run_list}. "
           "Same retriever, chunks, k and threshold; only the generator weights differ.", "",
           df.to_markdown(index=False, floatfmt=".3f"), "",
-          "## Eligibility accuracy by question category", "", cat.to_markdown(), "",
+          "## Correct outcome by question category", "",
+          "Answerable questions (normal, edge) are scored on the eligibility label; out-of-scope and "
+          "unanswerable questions on whether the system refused.", "", cat.to_markdown(), "",
+          "## Eligibility accuracy by gold label (answerable questions)", "", lab.to_markdown(), "",
           f"## Per-question flips ({fixed} fixed by LoRA, {broken} broken by LoRA)", "",
-          fl.to_markdown(index=False) if len(fl) else "No eligibility flips.", "",
+          f"Exact McNemar test on the {fixed + broken} questions whose outcome changed: p = {p:.3f}. "
+          + ("With this few flips the difference in outcomes is **not statistically significant**; "
+             "treat the accuracy deltas as indicative only." if p >= 0.05 else
+             "The difference in outcomes is significant at the 5% level."), "",
+          fl.to_markdown(index=False) if len(fl) else "No outcome flips.", "",
           "![bars](../../docs/figures/base_vs_lora.png)", "",
           "![confusion](../../docs/figures/base_vs_lora_confusion.png)"]
+    md += val_split_section()
     (RES / "base_vs_lora.md").write_text("\n".join(md) + "\n")
     print(df.to_string(index=False))
-    print(f"\nflips: {fixed} fixed, {broken} broken -> eval/results/base_vs_lora.md, docs/figures/base_vs_lora*.png")
+    print(f"\nflips: {fixed} fixed, {broken} broken, McNemar p = {p:.3f} -> eval/results/base_vs_lora.md, docs/figures/base_vs_lora*.png")
 
 
 if __name__ == "__main__":

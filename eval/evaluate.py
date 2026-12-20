@@ -111,6 +111,26 @@ Is every claim in the answer and conditions supported by the sources? Reply with
 {{"score": 1-5 (5 = fully supported, 1 = mostly unsupported), "unsupported": ["claims not supported"]}}"""
 
 
+def judge_cached(pred, chunk_text, cache):
+    """Judge with a per-run cache (eval/results/<run>/judge_cache.json), so a rate-limit stop is resumable.
+    After the first API failure no further calls are made in this run; unscored answers stay None."""
+    key = pred["id"]
+    hit = cache["scores"].get(key)
+    if hit is not None and hit["model"] == cache["model"]:
+        return hit["score"]
+    if cache["failed"]:
+        return None
+    try:
+        score = judge(pred, chunk_text)
+    except Exception as e:                                   # quota / outage: keep what we have
+        print(f"judge stopped at {key}: {str(e)[:160]}")
+        cache["failed"] = True
+        return None
+    cache["scores"][key] = {"model": cache["model"], "score": score}
+    cache["path"].write_text(json.dumps(cache["scores"], indent=1))
+    return score
+
+
 def judge(pred, chunk_text):
     from llm_api import complete, parse_json
     src = "\n\n".join(f"[{c}] {chunk_text[c]}" for c in pred["output"]["citations"] if c in chunk_text)
@@ -150,6 +170,12 @@ def score(items, preds, args):
     size, overlap = args.size or 256, args.overlap or 32
     chunks = load_chunks(size, overlap)
     chunk_text = {c["chunk_id"]: c["text"] for c in chunks}
+    cache = None
+    if args.judge:
+        import llm_api
+        path = RESULTS / args.run / "judge_cache.json"
+        cache = {"model": llm_api.GEMINI_MODEL if llm_api.provider() == "gemini" else llm_api.CLAUDE_MODEL,
+                 "scores": json.loads(path.read_text()) if path.exists() else {}, "failed": False, "path": path}
     by_doc = {}
     for c in chunks:
         by_doc.setdefault(c["doc_id"], []).append(c)
@@ -196,8 +222,13 @@ def score(items, preds, args):
             else:
                 row["fallback_correct"] = o["eligibility"] == "Insufficient evidence"
             if args.judge and answerable and o["citations"]:
-                row["judge_faithfulness"] = judge(p, chunk_text)
+                row["judge_faithfulness"] = judge_cached(p, chunk_text, cache)
         rows.append(row)
+    if args.judge:
+        n_cited = sum(1 for r in rows if "judge_faithfulness" in r)
+        n_done = sum(1 for r in rows if r.get("judge_faithfulness") is not None)
+        print(f"judge: {n_done}/{n_cited} answers scored by {cache['model']}"
+              + ("" if n_done == n_cited else " - rerun the same command later to fill in the rest"))
     df = pd.DataFrame(rows)
 
     if "answer" in df and not args.no_bertscore:
@@ -303,6 +334,13 @@ def main():
                 f.write(json.dumps(p, ensure_ascii=False) + "\n")
     df, summary = score(items, preds, args)
     prev = out / "per_question.csv"
+    if args.rescore and args.no_bertscore and prev.exists():       # keep BERTScore from an earlier run
+        old_df = pd.read_csv(prev)
+        if "bertscore_f1" in old_df:
+            df = df.drop(columns=["bertscore_f1"], errors="ignore").merge(
+                old_df[["id", "bertscore_f1"]], on="id", how="left")
+            s_ = df["bertscore_f1"].dropna()
+            summary["bertscore_f1"] = round(float(s_.mean()), 4) if len(s_) else None
     if args.rescore and not args.judge and prev.exists():          # keep judge scores from an earlier run
         old_df = pd.read_csv(prev)
         if "judge_faithfulness" in old_df:
@@ -310,6 +348,17 @@ def main():
                 old_df[["id", "judge_faithfulness"]], on="id", how="left")
             s_ = df["judge_faithfulness"].dropna()
             summary["judge_faithfulness"] = round(float(s_.mean()), 4) if len(s_) else None
+    if args.rescore and saved.exists():            # keep claim-check metrics added by verify_claims.py
+        for key, val in json.loads(saved.read_text()).items():
+            if key.startswith(("claim_", "n_claims", "n_answers_checked", "answers_fully")):
+                summary.setdefault(key, val)
+    if args.judge:
+        import llm_api
+        summary["judge_model"] = llm_api.GEMINI_MODEL if llm_api.provider() == "gemini" else llm_api.CLAUDE_MODEL
+        summary["judge_n"] = int(df["judge_faithfulness"].notna().sum()) if "judge_faithfulness" in df else 0
+    elif args.rescore and saved.exists():
+        summary["judge_model"] = json.loads(saved.read_text()).get("judge_model")
+        summary["judge_n"] = json.loads(saved.read_text()).get("judge_n")
     df.to_csv(out / "per_question.csv", index=False)
     if "pred_eligibility" in df:
         plot_confusion(df, out / "eligibility_confusion.png", args.run)

@@ -1,0 +1,142 @@
+{
+ "B001": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 4.0
+ },
+ "B002": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B003": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B004": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 3.0
+ },
+ "B005": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B006": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B008": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B009": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B010": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B011": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B012": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 1.0
+ },
+ "B013": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B014": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B015": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B016": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B017": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B018": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B019": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B020": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 3.0
+ },
+ "B021": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B022": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 3.0
+ },
+ "B023": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B024": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B025": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B026": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B028": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B029": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B031": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 1.0
+ },
+ "B032": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 1.0
+ },
+ "B033": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 3.0
+ },
+ "B034": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 1.0
+ },
+ "B035": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 1.0
+ },
+ "B036": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B037": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ },
+ "B038": {
+  "model": "gemini-3.5-flash-lite",
+  "score": 5.0
+ }
+}

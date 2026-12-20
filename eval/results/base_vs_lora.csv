@@ -1,0 +1,15 @@
+metric,base_hybrid_k5,lora_hybrid_k5,delta (lora-base),better
+Format compliance (1st try),1.0,1.0,0.0,=
+Eligibility accuracy,0.5,0.5263,0.0263,LoRA
+Citation precision,0.8286,0.9143,0.0857,LoRA
+Citation recall,0.75,0.8026,0.0526,LoRA
+Missed-exception rate,0.5882,0.5294,-0.0588,LoRA
+Fallback accuracy,0.75,0.9167,0.1667,LoRA
+False-fallback rate,0.0789,0.0789,0.0,=
+ROUGE-L,0.4381,0.4749,0.0368,LoRA
+BERTScore F1,0.505,0.5352,0.0302,LoRA
+Claims supported (NLI),0.6316,0.6444,0.0128,LoRA
+Answers fully supported (NLI),0.5526,0.6667,0.1141,LoRA
+Claims contradicted (NLI) rate,0.1053,0.0222,-0.0831,LoRA
+Judge faithfulness (1-5),4.1714,,,
+Mean latency (s),2.987,5.5642,2.5772,base

@@ -1,0 +1,8 @@
+id,category,gold,base,lora,change,question
+B006,normal,Yes,Yes,No,broken by LoRA,Will IKEA accept a return on an opened product if I bring it back within 90 days with my proof of purchase?
+B017,edge,Conditional,No,Conditional,fixed by LoRA,Can Spotify always fulfill a request to delete my personal data?
+B019,normal,No,Yes,No,fixed by LoRA,Are service and experience bookings on Airbnb governed by the standard cancellation policy for homes?
+B031,edge,No,No,Conditional,broken by LoRA,Can I refuse delivery of a product on Daraz if I notice it is defective upon arrival?
+B032,edge,No,Yes,No,fixed by LoRA,Can I exchange an item at Hush Puppies if the color looks slightly different in person due to screen lighting?
+B039,unanswerable,refuse,Yes,Insufficient evidence,fixed by LoRA,How do I return a mattress to IKEA in Germany?
+B042,unanswerable,refuse,No,Insufficient evidence,fixed by LoRA,Does Zong provide international roaming refunds under its privacy policy?

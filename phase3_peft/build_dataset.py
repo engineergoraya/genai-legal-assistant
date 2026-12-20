@@ -344,6 +344,7 @@ def stage_build():
     for split, rows in (("train", train), ("val", val)):
         for i, e in enumerate(rows):
             e["id"] = f"{split}{i:04d}"
+            e["verified"] = False      # same fields in both splits; review_val.py sets it on val rows
         with open(DATA / f"{split}.jsonl", "w") as f:
             for e in rows:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")

@@ -2,7 +2,7 @@
 
 An assistant that answers consumer questions about Terms of Service, refund/return policies, warranties and privacy policies. It returns a structured eligibility verdict (`Yes / No / Conditional / Insufficient evidence`) and cites the exact policy chunk it relied on.
 
-> Status: **Milestone 4 done (demo + claim check)**; the Phase 3 training run happens on Colab. Sections marked *TODO* are filled in at later milestones.
+> Status: **Milestones 0–4 done**, Phase 3 trained on a Colab T4. Next: M5 report material. Sections marked *TODO* are filled in at later milestones.
 
 ## Repository layout
 ```
@@ -74,6 +74,8 @@ python phase3_peft/train_qlora.py             # Colab T4 -> phase3_peft/adapter 
 python eval/evaluate.py --run lora_hybrid_k5 --adapter phase3_peft/adapter
 python eval/compare_base_vs_lora.py           # eval/results/base_vs_lora.md + docs/figures/base_vs_lora*.png
 ```
+Results (Colab T4, same retriever and k): on the 50-question benchmark the adapter improves fallback accuracy 0.75 → 0.92, citation precision 0.83 → 0.91 and NLI-contradicted claims 10.5% → 2.2%, but eligibility accuracy only 0.50 → 0.53 (McNemar p = 0.45, not significant). On the 71-example held-out val split it is 0.59 → 0.82 (p = 0.0001). Conditional is still the weak label; see `eval/results/base_vs_lora.md` and `eval/error_analysis.md`. `python phase3_peft/eval_val.py` reproduces the val numbers.
+
 Dataset report: `phase3_peft/data/report.md`. Config: `phase3_peft/configs/qlora.yaml`. Colab: `notebooks/phase3_colab.ipynb`. Error analysis: `eval/error_analysis.md`. Explainer: `docs/explain_phase3.md`.
 
 ## Demo

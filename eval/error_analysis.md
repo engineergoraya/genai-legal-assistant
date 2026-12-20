@@ -134,9 +134,81 @@ Retrieval itself is strong: Recall@5 is 0.974, and in 16 of the 19 eligibility e
 
 ---
 
-## After fine-tuning (to fill in from the Colab run)
+## After fine-tuning: what changed with the LoRA adapter
 
-`eval/compare_base_vs_lora.py` writes `eval/results/base_vs_lora_flips.csv`, which lists every question whose eligibility became correct or wrong after LoRA. Add 1–2 LoRA cases here using the same template (question → retrieved chunks → output → what went wrong → root cause):
+Both runs were made on the same Colab T4 with the same retriever, chunks, k = 5 and threshold, so only the generator weights differ. `eval/results/base_vs_lora_flips.csv` lists every question whose outcome changed: **5 fixed and 2 broken**. An exact McNemar test on those 7 gives p = 0.45, so with 50 questions the overall improvement is **suggestive, not statistically significant**.
 
-- one question **fixed** by LoRA (expected: a Case 1 question, Conditional now predicted)
-- one question **broken** by LoRA, or still wrong (for example over-predicting Conditional, or Case 3, which LoRA cannot fix)
+### Case 6 (fixed): no more invented details on unanswerable questions (B039, and the same for B042)
+
+Case 4 above was the base model inventing a German IKEA phone number. The LoRA model, given the same five IKEA US chunks, answers:
+
+```json
+{"eligibility": "Insufficient evidence", "answer": "The provided IKEA excerpts do not contain information about returning mattresses.", "citations": []}
+```
+
+B042 (Zong roaming refunds) changed the same way: from a bare "No." to `Insufficient evidence`. Correct refusals on unanswerable questions went from **4/7 to 6/7**, and fallback accuracy from 0.75 to 0.92.
+
+**Why fine-tuning helped:** 143 of the 469 training targets (30%) were `Insufficient evidence` answers to questions whose retrieved context was related but did not answer them. That is exactly this situation. The model learned that a topical match is not an answer.
+
+**Still wrong:** B041 (foodpanda privacy in Singapore). The LoRA model still answers `Yes`, citing an unrelated sweepstakes-consent clause. The corpus has foodpanda's Pakistan policy; nothing in the pipeline compares countries, which is Case 4's root cause 2. A metadata check on `country` is still the right fix.
+
+### Case 7 (fixed): label and answer text now agree (B019, B032)
+
+Case 5 (B019) and Case 2 (B032) were both answers whose text was roughly right while the label said the opposite. Both are now labelled `No`:
+- B019: "Service and experience bookings on Airbnb are governed by their own specific cancellation policies." → `No`
+- B032: "products cannot be exchanged if they look slightly different in person due to screen lighting." → `No`
+
+This is the effect of the dataset's cross-check stage, which dropped any target whose label a second, independent pass disagreed with. So the training set never showed the model a label that contradicts its own answer.
+
+### Case 8 (broken): a satisfied condition read as a refusal (B006)
+
+**Question:** "Will IKEA accept a return on an opened product if I bring it back within 90 days with my proof of purchase?"
+**Gold:** `Yes`. "You may also return open products within 180 days, with your proof of purchase, for a full refund" (D06_S1_C1, retrieved at rank 1 in both runs).
+
+| run | output |
+|---|---|
+| base | `Yes`: "IKEA accepts returns of opened products within 180 days with proof of purchase." |
+| LoRA | `No`: "IKEA states that they will not accept a return on an opened product **unless** you bring it back within 180 days." Condition: "Must be returned within 180 days" |
+
+**What went wrong:** the LoRA model found the right rule (180 days) but did not check it against the user's facts (90 days, which is inside 180). It rewrote the permission as a prohibition with an "unless" clause, and that framing pushed the label to `No`.
+
+**Root cause:** in the training data, rules phrased as "only if X" or "unless X" are common targets for `No` and `Conditional`. The adapter picked up the surface pattern "time limit present → not a plain Yes" without learning to compare the user's number with the limit. Fine-tuning shifted the model's decisions toward caution. It rarely broke things (Yes accuracy fell from 10/10 to 9/10), but this is the cost of that shift.
+
+**Caught by Milestone 4:** the claim checker labels the LoRA answer **contradicted** (P(contradiction) = 0.999 against D06_S1_C1), so the demo app shows a red warning on it. This is a good viva example of the two layers complementing each other. Fine-tuning made the model more cautious, and the NLI check catches the cases where caution turns into a misreading.
+
+**Fix:** training targets that state the user's facts against the rule ("90 days is within the 180-day window, so yes"), i.e. a short reasoning field before the label.
+
+### Case 9 (broken, and arguably a label problem): B031, Daraz defective delivery
+
+**Gold:** `No`. "...if you see the product delivered is defective... you should still accept the delivery and follow daraz return policy."
+**LoRA:** `Conditional`, with the condition "For deliveries, you must still accept the delivery and follow the return policy."
+
+The LoRA answer states the right rule. Calling it `Conditional` (you can't refuse, but the return policy then applies) is defensible, and the base model's `No` is what the gold expects. This is why every benchmark item needs Member C's hand check: when the gold label itself is borderline, one flip either way is noise, not a model change.
+
+### What fine-tuning did *not* fix
+
+- **B007 (Case 3):** still refused by the similarity guardrail before the model runs, identically in both runs. As predicted, fine-tuning cannot fix a retrieval or threshold error.
+- **Conditional questions:** **0/14 → 1/14**. Only B017 (Spotify deletion) is fixed. The LoRA model now lists the conditions much more fully; B017 has six of them, all from the policy. Yet on B023 (foodpanda refund "subject to the Platform's sole discretion") it still says `No` with no conditions. See the next section for why.
+
+### Why Conditional is still missed: a learning gap, not only a benchmark mismatch
+
+`phase3_peft/eval_val.py` runs the 71 held-out val examples with the adapter on and off. Each example holds its exact pipeline prompt, so retrieval is fixed and only the generator is compared:
+
+| gold label | base | LoRA |
+|---|---|---|
+| Yes | 24/28 | 25/28 |
+| No | 8/10 | 10/10 |
+| Insufficient evidence | 10/23 | **21/23** |
+| Conditional | 0/10 | **2/10** |
+| **overall** | 0.59 | **0.82** |
+
+LoRA fixed 17 questions and broke 1 (exact McNemar p = 0.0001). On questions like its training data, the adapter is clearly and significantly better. Most of the gain is in refusing when the excerpts don't answer, and in `No`.
+
+Conditional, however, stays at 2/10 here too, so the benchmark is not simply asking a different kind of question: the adapter did not learn the label. 8 of 10 val Conditional examples become `Yes`, and on the benchmark the misses split 6 `Yes` and 7 `No`. Likely reasons, most likely first:
+
+1. **The label is about 1 token out of about 92.** The loss covers the whole answer JSON, so getting `"Conditional"` wrong instead of `"Yes"` costs about 1% of an example's loss. Copying the answer text accounts for almost all of it. That is why the train loss fell to 0.16 while the label decision barely moved.
+2. **The label comes before the reasoning.** `eligibility` is the second key, generated before `answer` and `conditions`. The model must commit to "Conditional" before it has written the conditions that would justify it. In B017 the LoRA model wrote six conditions *after* choosing the label.
+3. **Conditional vs Yes is the subtlest boundary.** In the build, 96 of the 155 label disagreements between the draft and the independent cross-check were Conditional vs Yes. The tie-break kept 46 of the 155 disputed items and dropped 106. Some Conditional targets are borderline, so the training signal for this label is the noisiest.
+4. **Two epochs.** Val loss flattened after step 40 (0.227 → 0.226), so more epochs alone would mostly over-fit (point 1 again).
+
+**What would fix it (future work, not done):** put `conditions` before `eligibility` in the target JSON; up-weight the loss on the label tokens, or oversample Conditional; and have Member C hand-verify the Conditional targets first.

@@ -1,0 +1,761 @@
+{
+  "n": 71,
+  "adapter": "/Users/goraya/Desktop/genai-legal-assistant/phase3_peft/adapter",
+  "runs": {
+    "base": {
+      "accuracy": 0.5915,
+      "per_label": {
+        "Conditional": "0/10",
+        "Insufficient evidence": "10/23",
+        "No": "8/10",
+        "Yes": "24/28"
+      },
+      "confusion": {
+        "Conditional -> No": 1,
+        "Conditional -> Yes": 9,
+        "Insufficient evidence -> Insufficient evidence": 10,
+        "Insufficient evidence -> No": 9,
+        "Insufficient evidence -> Yes": 3,
+        "Insufficient evidence -> invalid": 1,
+        "No -> No": 8,
+        "No -> Yes": 2,
+        "Yes -> Insufficient evidence": 1,
+        "Yes -> No": 3,
+        "Yes -> Yes": 24
+      },
+      "predictions": [
+        {
+          "id": "val0000",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0001",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0002",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0003",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0004",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0005",
+          "gold": "Yes",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0006",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0007",
+          "gold": "Yes",
+          "pred": "No"
+        },
+        {
+          "id": "val0008",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0009",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0010",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0011",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0012",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0013",
+          "gold": "Conditional",
+          "pred": "No"
+        },
+        {
+          "id": "val0014",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0015",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0016",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0017",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0018",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0019",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0020",
+          "gold": "Insufficient evidence",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0021",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0022",
+          "gold": "Insufficient evidence",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0023",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0024",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0025",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0026",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0027",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0028",
+          "gold": "Insufficient evidence",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0029",
+          "gold": "Yes",
+          "pred": "No"
+        },
+        {
+          "id": "val0030",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0031",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0032",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0033",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0034",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0035",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0036",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0037",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0038",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0039",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0040",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0041",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0042",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0043",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0044",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0045",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0046",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0047",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0048",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0049",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0050",
+          "gold": "No",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0051",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0052",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0053",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0054",
+          "gold": "Yes",
+          "pred": "No"
+        },
+        {
+          "id": "val0055",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0056",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0057",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0058",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0059",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0060",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0061",
+          "gold": "Insufficient evidence",
+          "pred": "invalid"
+        },
+        {
+          "id": "val0062",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0063",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0064",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0065",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0066",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0067",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0068",
+          "gold": "No",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0069",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0070",
+          "gold": "Yes",
+          "pred": "Yes"
+        }
+      ]
+    },
+    "lora": {
+      "accuracy": 0.8169,
+      "per_label": {
+        "Conditional": "2/10",
+        "Insufficient evidence": "21/23",
+        "No": "10/10",
+        "Yes": "25/28"
+      },
+      "confusion": {
+        "Conditional -> Conditional": 2,
+        "Conditional -> Yes": 8,
+        "Insufficient evidence -> Insufficient evidence": 21,
+        "Insufficient evidence -> No": 2,
+        "No -> No": 10,
+        "Yes -> Conditional": 1,
+        "Yes -> No": 2,
+        "Yes -> Yes": 25
+      },
+      "predictions": [
+        {
+          "id": "val0000",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0001",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0002",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0003",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0004",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0005",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0006",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0007",
+          "gold": "Yes",
+          "pred": "No"
+        },
+        {
+          "id": "val0008",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0009",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0010",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0011",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0012",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0013",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0014",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0015",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0016",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0017",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0018",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0019",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0020",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0021",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0022",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0023",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0024",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0025",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0026",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0027",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0028",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0029",
+          "gold": "Yes",
+          "pred": "No"
+        },
+        {
+          "id": "val0030",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0031",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0032",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0033",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0034",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0035",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0036",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0037",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0038",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0039",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0040",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0041",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0042",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0043",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0044",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0045",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0046",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0047",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0048",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0049",
+          "gold": "Insufficient evidence",
+          "pred": "No"
+        },
+        {
+          "id": "val0050",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0051",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0052",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0053",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0054",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0055",
+          "gold": "Conditional",
+          "pred": "Conditional"
+        },
+        {
+          "id": "val0056",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0057",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0058",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0059",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0060",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0061",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0062",
+          "gold": "Yes",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0063",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0064",
+          "gold": "Yes",
+          "pred": "Conditional"
+        },
+        {
+          "id": "val0065",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0066",
+          "gold": "Conditional",
+          "pred": "Conditional"
+        },
+        {
+          "id": "val0067",
+          "gold": "Conditional",
+          "pred": "Yes"
+        },
+        {
+          "id": "val0068",
+          "gold": "No",
+          "pred": "No"
+        },
+        {
+          "id": "val0069",
+          "gold": "Insufficient evidence",
+          "pred": "Insufficient evidence"
+        },
+        {
+          "id": "val0070",
+          "gold": "Yes",
+          "pred": "Yes"
+        }
+      ]
+    }
+  }
+}

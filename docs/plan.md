@@ -49,8 +49,8 @@ Cross-review rule: each member reads one other member's `docs/explain_*.md` and 
 ### M2 — Phase 2: RAG with citations and guardrails (Owner: B) — done
 `ingest.py` (+ `configs/ingest.yaml`), `chunking.py`, `index.py`, `retrieve.py` (dense / BM25 / hybrid RRF), `generate.py` (Qwen2.5-1.5B-Instruct, JSON prompt, `--adapter`), `guardrails.py` (refusal, threshold, pydantic + syntax repair + retry, citation check), `pipeline.py` (+ `configs/rag.yaml`), `tune_threshold.py`, `ablate.py`, `llm_api.py` (drafting LLM: Gemini/Claude), `compat.py` (macOS torch+faiss fix), `eval/make_benchmark.py`, `eval/benchmark.jsonl` (50 Qs, `verified:false`), `eval/review_benchmark.py` (CSV round trip for hand-checking), `eval/evaluate.py`, `phase2_rag/data/dev_questions.jsonl`, `notebooks/phase2_colab.ipynb`, `docs/explain_phase2.md`.
 
-### M3 — Phase 3: QLoRA (Owner: C) — code + dataset done; training run on Colab pending
-`build_dataset.py` (500–800 examples, overlap check vs benchmark), `data/val_review.csv`, `train_qlora.py`, `notebooks/phase3_colab.ipynb`, `adapter/`, `--adapter` flag in Phase 2, `eval/compare_base_vs_lora.py`, `eval/error_analysis.md`, `docs/explain_phase3.md`, `phase3_peft/review_val.py` (val review import), `configs/qlora.yaml`.
+### M3 — Phase 3: QLoRA (Owner: C) — done (trained on Colab T4, 20 Dec 2026)
+`build_dataset.py` (500–800 examples, overlap check vs benchmark), `data/val_review.csv`, `train_qlora.py`, `notebooks/phase3_colab.ipynb`, `adapter/`, `--adapter` flag in Phase 2, `eval/compare_base_vs_lora.py`, `eval/error_analysis.md`, `docs/explain_phase3.md`, `phase3_peft/review_val.py` (val review import), `phase3_peft/eval_val.py` (val split, adapter on/off), `configs/qlora.yaml`.
 
 ### M4 — Demo + bonus (Owner: B, with C) — done
 `app/gradio_app.py` (Base/LoRA toggle, hybrid toggle, top-k slider, chunk highlighting), `phase2_rag/verify_claims.py` (NLI claim check), `docs/demo_script.md`.

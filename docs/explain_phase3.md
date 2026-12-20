@@ -141,13 +141,58 @@ Outputs:
 - `eval/results/base_vs_lora.md`: the table, per-category accuracy and per-question *flips* (questions that LoRA fixed or broke).
 - `docs/figures/base_vs_lora.png` and `base_vs_lora_confusion.png`.
 
-**What to expect:**
-- Expected improvements: Conditional recall, the missed-exception rate, and fallback accuracy on unanswerable questions.
-- Expected to stay the same: false fallbacks (B007 is a retrieval/threshold problem that the model never sees), and Recall@k (retrieval is identical).
-
-**Possible regressions to look for:** over-predicting Conditional, or more Insufficient-evidence answers on answerable questions. Report whatever happens; a regression with a clear root cause is a good error-analysis case.
+**Prediction before training, kept for the record:** better Conditional recall, fewer missed exceptions and better fallback accuracy; no change in false fallbacks or Recall@k. The section below shows which parts came true.
 
 **Caveat:** with 50 questions, one question is 2 points of accuracy (2.6 points on the 38 answerable). A difference of 1–2 questions is noise. Report the flips table, not just the headline number.
+
+
+## 7b. Results (Colab T4, 20 December 2026)
+
+**Training** (`phase3_peft/adapter/train_log.json`, `loss_curve.png`):
+- 469 train and 71 val examples; 2 epochs, 60 optimizer steps, 25.3 minutes on a T4.
+- 18,464,768 trainable parameters out of 1,562,179,072 total, i.e. **1.18%**. The log also holds 2.04%, written by the pre-fix script, which counted 4-bit weights at half size; the corrected figure is stored next to it.
+- Masking check: 119 of 1,510 tokens carry loss, starting at `{"question_intent"`.
+- Train loss fell 0.47 → 0.16. Val loss was 0.256 → 0.227 → 0.226 at steps 20/40/60: it flattened in the second epoch, so a third epoch would mostly over-fit.
+
+**Benchmark, 50 questions** (`eval/results/base_vs_lora.md`). Same GPU, retriever, k and threshold; only the adapter differs:
+
+| metric | base | LoRA |
+|---|---|---|
+| Eligibility accuracy (38 answerable) | 0.500 | 0.526 |
+| Citation precision / recall | 0.829 / 0.750 | **0.914 / 0.803** |
+| Missed-exception rate (lower is better) | 0.588 | 0.529 |
+| Fallback accuracy (12 should-refuse) | 0.750 | **0.917** |
+| False-fallback rate | 0.079 | 0.079 |
+| ROUGE-L / BERTScore F1 | 0.438 / 0.505 | 0.475 / 0.535 |
+| Answers fully supported (NLI) | 0.553 | **0.667** |
+| Claims contradicted (NLI, lower is better) | 0.105 | **0.022** |
+| Judge faithfulness, 1–5 (gemini-3.5-flash-lite) | 4.17 (35/35 judged) | pending* |
+| Mean latency (s, T4) | 3.0 | 5.6 |
+
+\* The LoRA judge run hit the Gemini free-tier daily limit (500 requests per model per day). It resumes from a cache: `python eval/evaluate.py --run lora_hybrid_k5 --rescore --judge --no-bertscore`, then `python eval/compare_base_vs_lora.py`. Use the same judge model for both runs (the cache records which model scored each answer).
+
+- **Per-question flips:** 5 fixed, 2 broken. McNemar p = 0.45, so on 50 questions the change is **not statistically significant**.
+- **Per category:** unanswerable refusals 4/7 → 6/7; edge 4/22 → 5/22; normal 15/16 in both; out-of-scope 5/5 in both.
+- **By gold label:** Yes 10/10 → 9/10; No 9/14 → 10/14; **Conditional 0/14 → 1/14**.
+
+**Held-out val split, 71 examples** (`phase3_peft/eval_val.py`; fixed prompts, so only the generator is compared):
+
+| | base | LoRA |
+|---|---|---|
+| Accuracy | 0.59 | **0.82** |
+| Insufficient evidence | 10/23 | 21/23 |
+| No | 8/10 | 10/10 |
+| Yes | 24/28 | 25/28 |
+| Conditional | 0/10 | 2/10 |
+
+17 fixed and 1 broken (McNemar p = 0.0001): significant.
+
+**What this means, as the report should say it:**
+1. The adapter clearly learned the task format and **when to refuse**. Unanswerable refusals rose, citations got more precise, and NLI-contradicted claims fell from 10.5% to 2.2%.
+2. On questions like its training data, the gain is large and significant (+23 points). On the hand-picked hard benchmark it is small and not significant, because most benchmark errors are Conditional questions.
+3. **The predicted Conditional gain did not happen.** The adapter did not learn the label (2/10 even in-distribution). `eval/error_analysis.md` gives the reasons: the label is about 1% of the loss, it is generated before the conditions that justify it, and it is the noisiest label in the data. Fixes are listed there.
+4. It costs about 2.6 s more per answer on a T4 (3.0 → 5.6 s). Outputs are about the same length, so the cost is the unmerged LoRA layers: at inference the adapter is applied on top of the fp16 base (not 4-bit), adding two small matmuls per projection per token. Merging the adapter into the weights for deployment would remove most of it.
+5. One regression, B006, is a satisfied time limit read as a refusal. The NLI claim check flags it as contradicted (P = 0.999), so the demo warns on it.
 
 ## 8. Reviewing the validation split (Member C, plus one other member for a second opinion)
 
@@ -208,8 +253,16 @@ Most of the loss would come from predicting the system prompt and the policy chu
 - The question generator was also given the benchmark questions as an explicit "avoid" list.
 - The targets were written from our retriever's context, not from the benchmark's gold answers.
 
-**Q7. The fine-tuned model got better on Conditional but X got worse. Why?**
-(Answer from the flips table.) Typical answer: the training set has 30% conditional examples, so the model's prior moved towards Conditional, and some clear Yes/No cases with an incidental "if" clause are now labelled Conditional. The fix is to rebalance the data, or add hard negatives where an "if" clause is present but irrelevant.
+**Q7. You expected fine-tuning to fix Conditional questions. Did it?**
+No: 0/14 → 1/14 on the benchmark and 0/10 → 2/10 on the val split, so it is a learning problem, not just a benchmark mismatch. Three reasons:
+1. The label is about 1 token out of about 92 answer tokens, so it carries about 1% of the loss. Most of the loss drop came from copying answer text.
+2. `eligibility` is generated before `conditions`, so the model commits to a label before writing the conditions that would justify it.
+3. Conditional vs Yes was the most disputed pair in the data: 96 of the 155 draft-vs-cross-check disagreements.
+
+Fixes: put `conditions` before `eligibility`, up-weight or oversample the label, and hand-verify the Conditional targets first. What fine-tuning *did* fix: refusals on unanswerable questions (val Insufficient evidence 10/23 → 21/23) and citation precision.
+
+**Q7b. One regression: why did B006 go from Yes to No?**
+The LoRA model found the right rule (180 days) but didn't compare it with the user's 90 days, and rephrased the permission as "not unless within 180 days". The training data has many "only if / unless → No or Conditional" targets, so the adapter learned the surface pattern. The Milestone 4 NLI check flags the answer as contradicted, which shows the two layers working together.
 
 **Q8. Why fine-tune on retrieved context instead of the gold chunk?**
 Train and inference conditions should match. At inference the top 5 sometimes miss the answer or contain distractors. If training always had the perfect chunk, the model would never learn to say "Insufficient evidence" or to ignore a related but irrelevant chunk, and Case 4 (the hallucinated IKEA number) is exactly that failure.
@@ -222,3 +275,13 @@ B007 is a false fallback. The best retrieval score (0.729) is below the threshol
 - The optimizer memory is about 0.2 GB instead of about 18 GB.
 - The saved adapter is about 70 MB instead of a 3 GB model copy.
 - Several adapters (r = 8, r = 16) can be swapped on one base, which is what the demo's Base/LoRA toggle does.
+
+**Q11. You trained the adapter on a 4-bit base but evaluate it on the fp16 base. Is that a problem?**
+It is a common deployment choice. During training, every 4-bit weight is de-quantised to fp16 before the matmul, so the adapter learned corrections relative to a close approximation of the fp16 weights. NF4's rounding error is small compared with the LoRA update, so the mismatch costs little, and the base and LoRA runs share the same fp16 base, so the comparison stays fair. Loading the base in 4-bit for inference would save memory but slow generation on a T4.
+
+**Q12. The benchmark gain isn't significant but the val gain is. Which do you believe?**
+Both, because they measure different things:
+- The val split (71, p = 0.0001) asks: did the model learn the training distribution? Yes, clearly.
+- The benchmark (50, p = 0.45) asks: does that transfer to hand-picked hard edge cases? Only a little, because those are mostly Conditional questions, the one label the adapter didn't learn.
+
+Reporting both, with p-values, is more honest than either headline number alone.
