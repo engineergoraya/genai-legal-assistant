@@ -1,8 +1,40 @@
 {
   "n_val": 71,
-  "n_verified": 0,
-  "n_changed": 0,
-  "changed_ids": [],
-  "verified": [],
+  "n_verified": 5,
+  "n_changed": 5,
+  "changed_ids": [
+    "val0007",
+    "val0043",
+    "val0045",
+    "val0050",
+    "val0060"
+  ],
+  "verified": [
+    {
+      "id": "val0007",
+      "reviewer": "goraya",
+      "notes": "Label Yes -> No: opted-out users get less relevant (non-tailored) ads."
+    },
+    {
+      "id": "val0043",
+      "reviewer": "goraya",
+      "notes": "Label Conditional -> Yes: both facts are stated outright in D24_S4_C1 (3.1, 3.2)."
+    },
+    {
+      "id": "val0045",
+      "reviewer": "goraya",
+      "notes": "Label No -> Insufficient evidence: cited chunk D06_S2_C1 does not mention countertops (wrong citation)."
+    },
+    {
+      "id": "val0050",
+      "reviewer": "goraya",
+      "notes": "Answer reworded: the original garbled the rule; label No unchanged."
+    },
+    {
+      "id": "val0060",
+      "reviewer": "goraya",
+      "notes": "Label Yes -> No: answer and text say exchange returns are free via Leopards Courier."
+    }
+  ],
   "errors": []
 }

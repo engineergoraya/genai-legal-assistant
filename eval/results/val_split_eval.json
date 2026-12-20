@@ -5,22 +5,22 @@
     "base": {
       "accuracy": 0.5915,
       "per_label": {
-        "Conditional": "0/10",
-        "Insufficient evidence": "10/23",
-        "No": "8/10",
-        "Yes": "24/28"
+        "Conditional": "0/9",
+        "Insufficient evidence": "10/24",
+        "No": "8/11",
+        "Yes": "24/27"
       },
       "confusion": {
         "Conditional -> No": 1,
-        "Conditional -> Yes": 9,
+        "Conditional -> Yes": 8,
         "Insufficient evidence -> Insufficient evidence": 10,
-        "Insufficient evidence -> No": 9,
+        "Insufficient evidence -> No": 10,
         "Insufficient evidence -> Yes": 3,
         "Insufficient evidence -> invalid": 1,
         "No -> No": 8,
-        "No -> Yes": 2,
+        "No -> Yes": 3,
         "Yes -> Insufficient evidence": 1,
-        "Yes -> No": 3,
+        "Yes -> No": 2,
         "Yes -> Yes": 24
       },
       "predictions": [
@@ -61,7 +61,7 @@
         },
         {
           "id": "val0007",
-          "gold": "Yes",
+          "gold": "No",
           "pred": "No"
         },
         {
@@ -241,7 +241,7 @@
         },
         {
           "id": "val0043",
-          "gold": "Conditional",
+          "gold": "Yes",
           "pred": "Yes"
         },
         {
@@ -251,7 +251,7 @@
         },
         {
           "id": "val0045",
-          "gold": "No",
+          "gold": "Insufficient evidence",
           "pred": "No"
         },
         {
@@ -326,7 +326,7 @@
         },
         {
           "id": "val0060",
-          "gold": "Yes",
+          "gold": "No",
           "pred": "Yes"
         },
         {
@@ -384,19 +384,20 @@
     "lora": {
       "accuracy": 0.8169,
       "per_label": {
-        "Conditional": "2/10",
-        "Insufficient evidence": "21/23",
-        "No": "10/10",
-        "Yes": "25/28"
+        "Conditional": "2/9",
+        "Insufficient evidence": "21/24",
+        "No": "10/11",
+        "Yes": "25/27"
       },
       "confusion": {
         "Conditional -> Conditional": 2,
-        "Conditional -> Yes": 8,
+        "Conditional -> Yes": 7,
         "Insufficient evidence -> Insufficient evidence": 21,
-        "Insufficient evidence -> No": 2,
+        "Insufficient evidence -> No": 3,
         "No -> No": 10,
+        "No -> Yes": 1,
         "Yes -> Conditional": 1,
-        "Yes -> No": 2,
+        "Yes -> No": 1,
         "Yes -> Yes": 25
       },
       "predictions": [
@@ -437,7 +438,7 @@
         },
         {
           "id": "val0007",
-          "gold": "Yes",
+          "gold": "No",
           "pred": "No"
         },
         {
@@ -617,7 +618,7 @@
         },
         {
           "id": "val0043",
-          "gold": "Conditional",
+          "gold": "Yes",
           "pred": "Yes"
         },
         {
@@ -627,7 +628,7 @@
         },
         {
           "id": "val0045",
-          "gold": "No",
+          "gold": "Insufficient evidence",
           "pred": "No"
         },
         {
@@ -702,7 +703,7 @@
         },
         {
           "id": "val0060",
-          "gold": "Yes",
+          "gold": "No",
           "pred": "Yes"
         },
         {
@@ -757,5 +758,6 @@
         }
       ]
     }
-  }
+  },
+  "n_verified": 5
 }

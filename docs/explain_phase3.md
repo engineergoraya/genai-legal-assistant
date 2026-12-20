@@ -182,17 +182,17 @@ Outputs:
 | | base | LoRA |
 |---|---|---|
 | Accuracy | 0.59 | **0.82** |
-| Insufficient evidence | 10/23 | 21/23 |
-| No | 8/10 | 10/10 |
-| Yes | 24/28 | 25/28 |
-| Conditional | 0/10 | 2/10 |
+| Insufficient evidence | 10/24 | 21/24 |
+| No | 8/11 | 10/11 |
+| Yes | 24/27 | 25/27 |
+| Conditional | 0/9 | 2/9 |
 
-17 fixed and 1 broken (McNemar p = 0.0001): significant.
+17 fixed and 1 broken (McNemar p = 0.0001): significant. Counts are after the first hand-review pass (5 rows verified, 4 labels corrected); accuracy did not change.
 
 **What this means, as the report should say it:**
 1. The adapter clearly learned the task format and **when to refuse**. Unanswerable refusals rose, citations got more precise, and NLI-contradicted claims fell from 10.5% to 2.2%.
 2. On questions like its training data, the gain is large and significant (+23 points). On the hand-picked hard benchmark it is small and not significant, because most benchmark errors are Conditional questions.
-3. **The predicted Conditional gain did not happen.** The adapter did not learn the label (2/10 even in-distribution). `eval/error_analysis.md` gives the reasons: the label is about 1% of the loss, it is generated before the conditions that justify it, and it is the noisiest label in the data. Fixes are listed there.
+3. **The predicted Conditional gain did not happen.** The adapter did not learn the label (2/9 even in-distribution). `eval/error_analysis.md` gives the reasons: the label is about 1% of the loss, it is generated before the conditions that justify it, and it is the noisiest label in the data. Fixes are listed there.
 4. It costs about 2.6 s more per answer on a T4 (3.0 → 5.6 s). Outputs are about the same length, so the cost is the unmerged LoRA layers: at inference the adapter is applied on top of the fp16 base (not 4-bit), adding two small matmuls per projection per token. Merging the adapter into the weights for deployment would remove most of it.
 5. One regression, B006, is a satisfied time limit read as a refusal. The NLI claim check flags it as contradicted (P = 0.999), so the demo warns on it.
 
@@ -257,12 +257,12 @@ Most of the loss would come from predicting the system prompt and the policy chu
 - The targets were written from our retriever's context, not from the benchmark's gold answers.
 
 **Q7. You expected fine-tuning to fix Conditional questions. Did it?**
-No: 0/14 → 1/14 on the benchmark and 0/10 → 2/10 on the val split, so it is a learning problem, not just a benchmark mismatch. Three reasons:
+No: 0/14 → 1/14 on the benchmark and 0/9 → 2/9 on the val split, so it is a learning problem, not just a benchmark mismatch. Three reasons:
 1. The label is about 1 token out of about 92 answer tokens, so it carries about 1% of the loss. Most of the loss drop came from copying answer text.
 2. `eligibility` is generated before `conditions`, so the model commits to a label before writing the conditions that would justify it.
 3. Conditional vs Yes was the most disputed pair in the data: 96 of the 155 draft-vs-cross-check disagreements.
 
-Fixes: put `conditions` before `eligibility`, up-weight or oversample the label, and hand-verify the Conditional targets first. What fine-tuning *did* fix: refusals on unanswerable questions (val Insufficient evidence 10/23 → 21/23) and citation precision.
+Fixes: put `conditions` before `eligibility`, up-weight or oversample the label, and hand-verify the Conditional targets first. What fine-tuning *did* fix: refusals on unanswerable questions (val Insufficient evidence 10/24 → 21/24) and citation precision.
 
 **Q7b. One regression: why did B006 go from Yes to No?**
 The LoRA model found the right rule (180 days) but didn't compare it with the user's 90 days, and rephrased the permission as "not unless within 180 days". The training data has many "only if / unless → No or Conditional" targets, so the adapter learned the surface pattern. The Milestone 4 NLI check flags the answer as contradicted, which shows the two layers working together.

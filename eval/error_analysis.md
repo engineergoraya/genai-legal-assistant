@@ -196,15 +196,15 @@ The LoRA answer states the right rule. Calling it `Conditional` (you can't refus
 
 | gold label | base | LoRA |
 |---|---|---|
-| Yes | 24/28 | 25/28 |
-| No | 8/10 | 10/10 |
-| Insufficient evidence | 10/23 | **21/23** |
-| Conditional | 0/10 | **2/10** |
+| Yes | 24/27 | 25/27 |
+| No | 8/11 | 10/11 |
+| Insufficient evidence | 10/24 | **21/24** |
+| Conditional | 0/9 | **2/9** |
 | **overall** | 0.59 | **0.82** |
 
 LoRA fixed 17 questions and broke 1 (exact McNemar p = 0.0001). On questions like its training data, the adapter is clearly and significantly better. Most of the gain is in refusing when the excerpts don't answer, and in `No`.
 
-Conditional, however, stays at 2/10 here too, so the benchmark is not simply asking a different kind of question: the adapter did not learn the label. 8 of 10 val Conditional examples become `Yes`, and on the benchmark the misses split 6 `Yes` and 7 `No`. Likely reasons, most likely first:
+Conditional, however, stays at 2/9 here too, so the benchmark is not simply asking a different kind of question: the adapter did not learn the label. 7 of 9 val Conditional examples become `Yes`, and on the benchmark the misses split 6 `Yes` and 7 `No`. Likely reasons, most likely first:
 
 1. **The label is about 1 token out of about 92.** The loss covers the whole answer JSON, so getting `"Conditional"` wrong instead of `"Yes"` costs about 1% of an example's loss. Copying the answer text accounts for almost all of it. That is why the train loss fell to 0.16 while the label decision barely moved.
 2. **The label comes before the reasoning.** `eligibility` is the second key, generated before `answer` and `conditions`. The model must commit to "Conditional" before it has written the conditions that would justify it. In B017 the LoRA model wrote six conditions *after* choosing the label.

@@ -156,7 +156,7 @@ For 4 pages: drop Fig. 3 and Fig. 5, merge Tables IV and V, and cut Related Work
   - citations must be in the context (6 dropped);
   - benchmark-overlap filter: cosine ≥ 0.92 or lexical ≥ 0.80, 30 dropped, closest kept cosine 0.919 (`phase3_peft/data/report.md`).
 - **Loss masking:** loss only on the answer JSON, 119 of 1,510 tokens in the logged example (`completion_only_loss`).
-- **Validation split:** 71 rows for hand-checking. **[CHECK]** hand-verified count is currently 0/71 (handout: "manually verify a validation split"). Must be done before submitting.
+- **Validation split:** 71 rows for hand-checking. **[CHECK]** hand-verified count is currently 5/71 (4 labels corrected, see `phase3_peft/data/val_review_log.json`) (handout: "manually verify a validation split"). Must be done before submitting.
 - **Loss curve:** train loss 0.47 → 0.16; val loss 0.256 / 0.227 / 0.226 at steps 20 / 40 / 60. It flattened in epoch 2, so we did not train longer.
 
 ## VII. Evaluation
@@ -189,7 +189,7 @@ For 4 pages: drop Fig. 3 and Fig. 5, merge Tables IV and V, and cut Related Work
 - **Significance:** 5 fixed, 2 broken, exact McNemar p = 0.45 → **not significant** on 50 questions. Say this explicitly; it is part of "honest limitations".
 - **Table V, held-out val split** (`tables/t6_val_split.tex`), adapter off vs on:
   - accuracy 0.59 → **0.82**; 17 fixed, 1 broken; p = 0.0001;
-  - by label: Insufficient 10/23 → 21/23, No 8/10 → 10/10, Yes 24/28 → 25/28, Conditional 0/10 → 2/10.
+  - by label: Insufficient 10/24 → 21/24, No 8/11 → 10/11, Yes 24/27 → 25/27, Conditional 0/9 → 2/9.
 - **Fig. 5:** `base_vs_lora.png` (bars) or `base_vs_lora_confusion.png` (two confusion matrices). The confusion pair shows the missing Conditional column best.
 - **Interpretation bullets:**
   - the adapter learned format, refusal and citation;

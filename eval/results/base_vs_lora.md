@@ -62,14 +62,14 @@ Mean 4.17 (base) vs 4.60 (LoRA); LoRA scored higher on 7 answers, lower on 4. Wi
 
 ## Held-out Phase 3 val split (71 examples, same prompts as training, adapter on vs off)
 
-Retrieval is fixed (each example stores its pipeline prompt), so this isolates the generator. Labels are LLM-drafted and cross-checked; 0 of 71 hand-verified (`phase3_peft/review_val.py`).
+Retrieval is fixed (each example stores its pipeline prompt), so this isolates the generator. Labels are LLM-drafted and cross-checked; 5 of 71 hand-verified (`phase3_peft/review_val.py`).
 
 | gold label            | base   | lora   |
 |:----------------------|:-------|:-------|
-| Conditional           | 0/10   | 2/10   |
-| Insufficient evidence | 10/23  | 21/23  |
-| No                    | 8/10   | 10/10  |
-| Yes                   | 24/28  | 25/28  |
+| Conditional           | 0/9    | 2/9    |
+| Insufficient evidence | 10/24  | 21/24  |
+| No                    | 8/11   | 10/11  |
+| Yes                   | 24/27  | 25/27  |
 | **all**               | 0.592  | 0.817  |
 
 Flips: 17 fixed, 1 broken; exact McNemar p = 0.0001.
