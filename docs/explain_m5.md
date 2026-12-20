@@ -29,7 +29,7 @@ The rule behind it: **every number in the report traces to a file, and every fil
 
 ## What still needs a human before submitting
 The outline marks every such number with **[CHECK]**:
-1. **Benchmark verification** (0/50 so far): `python eval/review_benchmark.py --export`, check the rows, then `--import`. Then re-run the evaluations with `--verified-only` if any items are dropped.
+1. ~~Benchmark verification~~: done, 50/50 hand-verified by goraya, with no label changes.
 2. ~~Val-split verification~~: done, 71/71 hand-verified by goraya; 4 labels corrected and 1 answer reworded (notes in `phase3_peft/data/val_review_log.json`).
 3. ~~LoRA judge score~~: done (4.17 → 4.60, both runs scored by gemini-3.1-flash-lite).
 4. `eval/review_priority.md` lists which benchmark and val rows to check first (both models disagree with the gold label).

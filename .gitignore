@@ -23,3 +23,4 @@ wandb/
 
 # Phase 1 logs (results/*/ is kept; checkpoints *.pt are ignored above)
 phase1_transformers/results/*.log
+*.bak

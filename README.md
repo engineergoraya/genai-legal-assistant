@@ -2,7 +2,7 @@
 
 An assistant that answers consumer questions about Terms of Service, refund/return policies, warranties and privacy policies. It returns a structured eligibility verdict (`Yes / No / Conditional / Insufficient evidence`) and cites the exact policy chunk it relied on.
 
-> Status: **all milestones done (M0–M5)**. Remaining human tasks: hand-verify the 50-question benchmark (`eval/review_priority.md` says which rows to check first), write the report from `docs/report_outline.md`, and record the two videos.
+> Status: **all milestones done (M0–M5)**. Labels are hand-verified. Remaining human tasks: write the report from `docs/report_outline.md` and record the two videos.
 
 ## Results at a glance
 
@@ -16,7 +16,7 @@ An assistant that answers consumer questions about Terms of Service, refund/retu
 | Phase 3 QLoRA on the benchmark | correct refusals 0.75 → 0.92, citation precision 0.83 → 0.91, contradicted claims 10.5% → 2.2%, judge faithfulness 4.17 → 4.60 (p = 0.085), eligibility 0.50 → 0.53 (p = 0.45) | `eval/results/base_vs_lora.md` |
 | Phase 3 QLoRA on the held-out val split | 0.59 → 0.82 (p = 0.0001) | `eval/results/val_split_eval.json` |
 
-Labels were LLM-drafted and auto-checked. The Phase 3 val split is hand-verified (71/71; 4 labels corrected). The 50-question benchmark is not yet (`verified: false`), so treat the benchmark generation numbers as provisional.
+Labels were LLM-drafted, auto-checked, then hand-verified: benchmark 50/50 (no changes), Phase 3 val split 71/71 (4 labels corrected).
 
 ## Repository layout
 ```
@@ -86,7 +86,7 @@ python phase2_rag/ablate.py              # retrieval ablation table + plot (no L
 python eval/evaluate.py --run base_hybrid_k5          # full benchmark run (CPU ~25 min, T4 ~6 min)
 python phase2_rag/ablate.py --with-llm   # top-k 3/5/8 and dense vs hybrid (Colab recommended)
 ```
-Benchmark: `eval/benchmark.jsonl` (50 questions, drafted with an LLM and auto-checked; **`verified: false` until checked by hand**, then use `--verified-only`). Rebuild drafts: `python eval/make_benchmark.py --draft --draft-yes --crosscheck --select` (needs `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` in `.env`). Results: `eval/results/`. Colab: `notebooks/phase2_colab.ipynb`. Explainer: `docs/explain_phase2.md`.
+Benchmark: `eval/benchmark.jsonl` (50 questions, drafted with an LLM, auto-checked, then hand-verified: all 50 have `verified: true`, so `--verified-only` gives the same set). Rebuild drafts: `python eval/make_benchmark.py --draft --draft-yes --crosscheck --select` (needs `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` in `.env`). Results: `eval/results/`. Colab: `notebooks/phase2_colab.ipynb`. Explainer: `docs/explain_phase2.md`.
 
 ## Phase 3 — QLoRA fine-tuning
 Fine-tunes the Phase 2 generator (Qwen2.5-1.5B-Instruct) with 4-bit NF4 QLoRA. Settings: r=16, alpha=32, all 7 projection layers (1.18 % of parameters trainable), loss on the answer JSON only. Training data uses the exact inference input: system prompt + question + our retriever's top 5 chunks.

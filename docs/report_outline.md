@@ -13,7 +13,7 @@ For 4.5–5/5 the rubric wants "crisp custom diagrams, thorough comparisons, and
 
 **Regenerate every table and figure:** `python docs/make_figures.py`. Tables are in `docs/figures/tables/` as `.tex` (paste into LaTeX; add `\usepackage{booktabs}` to the preamble; not compile-tested here), `.md` and `.csv`.
 
-**Before submitting:** replace every **[CHECK]** marker below. These numbers change once the benchmark and val split are hand-verified.
+**Labels:** the benchmark (50/50) and val split (71/71) are hand-verified, so every number below is final.
 
 ## Page budget (6 pages)
 
@@ -164,7 +164,7 @@ For 4 pages: drop Fig. 3 and Fig. 5, merge Tables IV and V, and cut Related Work
   - normal 16, edge 22, unanswerable 7, out-of-scope 5;
   - answerable gold labels: Yes 10, No 14, Conditional 14;
   - gold chunk IDs given for every answerable question;
-  - **[CHECK]** hand-verified count is currently 0/50.
+  - hand-verified: 50/50 (no label changes needed).
 - **Metrics (define each in one line):**
   - Recall@k, MRR;
   - format compliance;
@@ -214,7 +214,7 @@ Source: `eval/error_analysis.md`. Pick 3–4 cases for a table (Table VI: id, qu
 
 ## IX. Limitations and Ethics
 - **Labels:**
-  - the benchmark (50) and val split (71) were drafted by an LLM and auto-cross-checked; **[CHECK]** state the hand-verified counts;
+  - the benchmark (50) and val split (71) were drafted by an LLM and auto-cross-checked, then hand-verified by one group member (50/50 and 71/71; 4 val labels corrected). One reviewer means no inter-annotator agreement, so say so;
   - the refusal regex was written while looking at the drafts, so the out-of-scope refusal rate is optimistic.
 - **Sample size and seeds:** 50 questions → ±1 question = 2.6 points on the 38 answerable; single seed; no confidence intervals beyond McNemar.
 - **Coverage:** 26 documents, PK/US only, English only. No jurisdiction check (B041). Policies change; we snapshot them with access dates.

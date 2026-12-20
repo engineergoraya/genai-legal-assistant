@@ -9,6 +9,6 @@
 | gold label (answerable): Conditional |  14 |
 | gold label (answerable): No          |  14 |
 | gold label (answerable): Yes         |  10 |
-| hand-verified                        |   0 |
+| hand-verified                        |  50 |
 
 *Source: `eval/benchmark.jsonl`*
