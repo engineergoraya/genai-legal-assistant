@@ -11,5 +11,5 @@ BERTScore F1,0.505,0.5352,0.0302,LoRA
 Claims supported (NLI),0.6316,0.6444,0.0128,LoRA
 Answers fully supported (NLI),0.5526,0.6667,0.1141,LoRA
 Claims contradicted (NLI) rate,0.1053,0.0222,-0.0831,LoRA
-Judge faithfulness (1-5),4.1714,,,
+Judge faithfulness (1-5),4.1714,4.6,0.4286,LoRA
 Mean latency (s),2.987,5.5642,2.5772,base

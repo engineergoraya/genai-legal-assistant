@@ -13,7 +13,7 @@ For 4.5–5/5 the rubric wants "crisp custom diagrams, thorough comparisons, and
 
 **Regenerate every table and figure:** `python docs/make_figures.py`. Tables are in `docs/figures/tables/` as `.tex` (paste into LaTeX; add `\usepackage{booktabs}` to the preamble; not compile-tested here), `.md` and `.csv`.
 
-**Before submitting:** replace every **[CHECK]** marker below. These numbers change once the benchmark and val split are hand-verified, or once the LoRA judge run finishes.
+**Before submitting:** replace every **[CHECK]** marker below. These numbers change once the benchmark and val split are hand-verified.
 
 ## Page budget (6 pages)
 
@@ -184,7 +184,8 @@ For 4 pages: drop Fig. 3 and Fig. 5, merge Tables IV and V, and cut Related Work
   - ROUGE-L 0.438 / 0.475; BERTScore 0.505 / 0.535;
   - answers fully supported (NLI) 0.553 / **0.667**; contradicted claims 0.105 / **0.022**;
   - latency 3.0 / 5.6 s.
-  - **[CHECK]** judge faithfulness: base 4.17 (gemini-3.5-flash-lite, 35/35 judged); LoRA pending.
+  - judge faithfulness (gemini-3.1-flash-lite, 35 paired answers): 4.17 / **4.60**; Wilcoxon p = 0.085, a trend, not significant; 7 up, 4 down.
+  - judge reliability: a second judge model agreed on 29/35 base scores (83%).
 - **Significance:** 5 fixed, 2 broken, exact McNemar p = 0.45 → **not significant** on 50 questions. Say this explicitly; it is part of "honest limitations".
 - **Table V, held-out val split** (`tables/t6_val_split.tex`), adapter off vs on:
   - accuracy 0.59 → **0.82**; 17 fixed, 1 broken; p = 0.0001;

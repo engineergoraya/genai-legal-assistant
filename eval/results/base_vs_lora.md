@@ -16,7 +16,7 @@ Runs: `base_hybrid_k5` (adapter: None), `lora_hybrid_k5` (adapter: phase3_peft/a
 | Claims supported (NLI)         |            0.632 |            0.644 |               0.013 | LoRA     |
 | Answers fully supported (NLI)  |            0.553 |            0.667 |               0.114 | LoRA     |
 | Claims contradicted (NLI) rate |            0.105 |            0.022 |              -0.083 | LoRA     |
-| Judge faithfulness (1-5)       |            4.171 |          nan     |             nan     | nan      |
+| Judge faithfulness (1-5)       |            4.171 |            4.600 |               0.429 | LoRA     |
 | Mean latency (s)               |            2.987 |            5.564 |               2.577 | base     |
 
 ## Correct outcome by question category
@@ -55,6 +55,10 @@ Exact McNemar test on the 7 questions whose outcome changed: p = 0.453. With thi
 ![bars](../../docs/figures/base_vs_lora.png)
 
 ![confusion](../../docs/figures/base_vs_lora_confusion.png)
+
+## LLM-judge faithfulness (gemini-3.1-flash-lite, 35 paired answers)
+
+Mean 4.17 (base) vs 4.60 (LoRA); LoRA scored higher on 7 answers, lower on 4. Wilcoxon signed-rank p = 0.085 (not significant at 5%).
 
 ## Held-out Phase 3 val split (71 examples, same prompts as training, adapter on vs off)
 

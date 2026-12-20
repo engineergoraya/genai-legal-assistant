@@ -21,7 +21,7 @@
   "false_fallback_rate": 0.0789,
   "rougeL": 0.4749,
   "bertscore_f1": 0.5352,
-  "judge_faithfulness": null,
+  "judge_faithfulness": 4.6,
   "mean_latency_s": 5.5642,
   "n_claims": 45,
   "n_answers_checked": 36,
@@ -30,5 +30,6 @@
   "claim_unsupported_rate": 0.3333,
   "claim_wrong_citation_rate": 0.0889,
   "answers_fully_supported": 0.6667,
-  "judge_model": null
+  "judge_model": "gemini-3.1-flash-lite",
+  "judge_n": 35
 }

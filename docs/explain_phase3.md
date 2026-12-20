@@ -166,10 +166,12 @@ Outputs:
 | ROUGE-L / BERTScore F1 | 0.438 / 0.505 | 0.475 / 0.535 |
 | Answers fully supported (NLI) | 0.553 | **0.667** |
 | Claims contradicted (NLI, lower is better) | 0.105 | **0.022** |
-| Judge faithfulness, 1–5 (gemini-3.5-flash-lite) | 4.17 (35/35 judged) | pending* |
+| Judge faithfulness, 1–5 (gemini-3.1-flash-lite, 35 paired answers) | 4.17 | **4.60** |
 | Mean latency (s, T4) | 3.0 | 5.6 |
 
-\* The LoRA judge run hit the Gemini free-tier daily limit (500 requests per model per day). It resumes from a cache: `python eval/evaluate.py --run lora_hybrid_k5 --rescore --judge --no-bertscore`, then `python eval/compare_base_vs_lora.py`. Use the same judge model for both runs (the cache records which model scored each answer).
+- **Judge:** both runs were scored by the same judge model on the same 35 cited answers. LoRA was higher on 7 answers and lower on 4; Wilcoxon signed-rank p = 0.085, a positive trend but not significant at 5%.
+- **Judge reliability:** an earlier judge model (gemini-3.5-flash-lite, which ran out of free quota) gave the identical score on 29 of 35 base answers (83% agreement) and the same mean of 4.17.
+- The judge cache (`eval/results/<run>/judge_cache.json`) records which model scored each answer.
 
 - **Per-question flips:** 5 fixed, 2 broken. McNemar p = 0.45, so on 50 questions the change is **not statistically significant**.
 - **Per category:** unanswerable refusals 4/7 → 6/7; edge 4/22 → 5/22; normal 15/16 in both; out-of-scope 5/5 in both.
@@ -227,7 +229,8 @@ python eval/evaluate.py --run lora_r8_hybrid_k5 --adapter phase3_peft/adapter_r8
 python eval/compare_base_vs_lora.py [--extra lora_r8_hybrid_k5]
 
 # back on the laptop: add judge scores, then redo the comparison
-python eval/evaluate.py --run lora_hybrid_k5 --rescore --judge
+GEMINI_MODEL=gemini-3.1-flash-lite python eval/evaluate.py --run base_hybrid_k5 --rescore --judge --no-bertscore
+GEMINI_MODEL=gemini-3.1-flash-lite python eval/evaluate.py --run lora_hybrid_k5 --rescore --judge --no-bertscore
 python eval/compare_base_vs_lora.py
 ```
 

@@ -30,6 +30,6 @@
   "claim_unsupported_rate": 0.2632,
   "claim_wrong_citation_rate": 0.0351,
   "answers_fully_supported": 0.5526,
-  "judge_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
   "judge_n": 35
 }

@@ -174,6 +174,25 @@ def n_verified():
     return sum(bool(json.loads(l).get("verified")) for l in open(f)) if f.exists() else 0
 
 
+def judge_section(base, lora):
+    """Paired Wilcoxon signed-rank test on judge scores (same answers, same judge model)."""
+    fb, fl = RES / base / "judge_cache.json", RES / lora / "judge_cache.json"
+    if not (fb.exists() and fl.exists()):
+        return []
+    b, l = json.loads(fb.read_text()), json.loads(fl.read_text())
+    ids = sorted(i for i in set(b) & set(l) if b[i]["model"] == l[i]["model"])
+    if len(ids) < 5:
+        return []
+    from scipy.stats import wilcoxon
+    x, y = [b[i]["score"] for i in ids], [l[i]["score"] for i in ids]
+    up, down = sum(Y > X for X, Y in zip(x, y)), sum(Y < X for X, Y in zip(x, y))
+    p = wilcoxon(x, y).pvalue if up + down else 1.0
+    return ["", f"## LLM-judge faithfulness ({b[ids[0]]['model']}, {len(ids)} paired answers)", "",
+            f"Mean {sum(x) / len(x):.2f} (base) vs {sum(y) / len(y):.2f} (LoRA); LoRA scored higher on {up} answers, "
+            f"lower on {down}. Wilcoxon signed-rank p = {p:.3f}"
+            + (" (not significant at 5%)." if p >= 0.05 else " (significant at 5%).")]
+
+
 def val_split_section():
     """Adds phase3_peft/eval_val.py results (held-out val split, adapter on/off) if they exist."""
     f = RES / "val_split_eval.json"
@@ -243,6 +262,7 @@ def main():
           fl.to_markdown(index=False) if len(fl) else "No outcome flips.", "",
           "![bars](../../docs/figures/base_vs_lora.png)", "",
           "![confusion](../../docs/figures/base_vs_lora_confusion.png)"]
+    md += judge_section(args.base, args.lora)
     md += val_split_section()
     (RES / "base_vs_lora.md").write_text("\n".join(md) + "\n")
     print(df.to_string(index=False))
