@@ -55,8 +55,8 @@ Cross-review rule: each member reads one other member's `docs/explain_*.md` and 
 ### M4 — Demo + bonus (Owner: B, with C) — done
 `app/gradio_app.py` (Base/LoRA toggle, hybrid toggle, top-k slider, chunk highlighting), `phase2_rag/verify_claims.py` (NLI claim check), `docs/demo_script.md`.
 
-### M5 — Report material (all)
-`docs/figures/` (architecture diagram source + PNG, all plots, tables), `docs/report_outline.md`, final `README.md`.
+### M5 — Report material (all) — done
+`docs/figures/` (architecture.mmd + PNG, all plots, `tables/` in md/csv/tex), `docs/make_figures.py` (rebuilds them), `docs/report_outline.md`, final `README.md`, `docs/explain_m5.md`.
 
 ---
 

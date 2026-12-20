@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Generation ablation, base model, 50 questions (top-k and dense vs hybrid; laptop CPU latency)}
+\label{tab:t4_generation_ablation}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+run & elig. acc & cite P & cite R & missed exc. & fallback acc & ROUGE-L & latency (s) \\
+\midrule
+base\_hybrid\_k3 & 0.474 & 0.871 & 0.776 & 0.750 & 0.750 & 0.450 & 7.0 \\
+base\_hybrid\_k5 & 0.500 & 0.829 & 0.750 & 0.588 & 0.750 & 0.437 & 9.0 \\
+base\_hybrid\_k8 & 0.474 & 0.809 & 0.697 & 0.632 & 0.750 & 0.460 & 11.1 \\
+base\_dense\_k5 & 0.474 & 0.781 & 0.724 & 0.574 & 0.833 & 0.415 & 8.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,66 @@
+%% System architecture - Legal & Policy Compliance Assistant (DS462 Track 2)
+%% Render: python docs/make_figures.py   (or: npx -y @mermaid-js/mermaid-cli -i architecture.mmd -o architecture.png)
+flowchart LR
+    classDef store fill:#eef2f7,stroke:#6b7b8f,color:#1f2933
+    classDef guard fill:#fdecea,stroke:#c0392b,color:#1f2933
+    classDef model fill:#e8f1fd,stroke:#2f6fdb,color:#1f2933
+    classDef train fill:#fff4e5,stroke:#e08a2c,color:#1f2933
+    classDef out fill:#eaf7ee,stroke:#2e8b57,color:#1f2933
+
+    subgraph OFF["Offline indexing (Phase 2)"]
+        direction TB
+        P["26 policy documents<br/>21 PDF + 5 curated HTML<br/>manifest: company, type, country, product"]:::store
+        I["ingest.py<br/>clean + split into 625 sections"]
+        C["chunking.py<br/>256 tokens, 32 overlap<br/>IDs like D07_S3_C2 + metadata"]
+        E["bge-small-en-v1.5<br/>FAISS inner-product index"]:::store
+        B["BM25 index"]:::store
+        P --> I --> C
+        C --> E
+        C --> B
+    end
+
+    subgraph ON["Answering a question (Phase 2 + 3 + 4)"]
+        direction TB
+        Q(["User question"])
+        G1["Guardrail 1<br/>legal-advice request?"]:::guard
+        R["Hybrid retrieval<br/>dense + BM25, RRF k = 60<br/>top-5 chunks"]
+        G2["Guardrail 2<br/>best dense score &lt; 0.745?"]:::guard
+        PR["Prompt<br/>system rules + question + 5 chunks"]
+        LLM["Qwen2.5-1.5B-Instruct<br/>greedy decoding"]:::model
+        AD["QLoRA adapter (optional)<br/>r = 16, 18.5 M params"]:::train
+        G3["Guardrail 3<br/>JSON + pydantic schema<br/>syntax repair, 1 LLM retry"]:::guard
+        G4["Guardrail 4<br/>cited IDs must be in top-5"]:::guard
+        NLI["Claim check (bonus)<br/>nli-deberta-v3-base<br/>supported / contradicted / unsupported"]:::model
+        A["JSON verdict<br/>Yes / No / Conditional / Insufficient evidence<br/>answer, conditions, citations, disclaimer"]:::out
+        F(["Safe fallback / refusal"]):::out
+        UI["Gradio demo<br/>Base vs LoRA, Hybrid vs Dense, top-k"]:::out
+
+        Q --> G1
+        G1 -- "yes" --> F
+        G1 -- "no" --> R --> G2
+        G2 -- "yes" --> F
+        G2 -- "no" --> PR --> LLM --> G3
+        AD -. "plugged into" .-> LLM
+        G3 -- "invalid" --> F
+        G3 -- "valid" --> G4 --> A --> NLI --> UI
+        F --> UI
+    end
+
+    subgraph FT["Fine-tuning (Phase 3, Colab T4)"]
+        direction TB
+        D["build_dataset.py<br/>540 examples: LLM-drafted, cross-checked,<br/>benchmark-overlap filtered"]:::train
+        T["train_qlora.py<br/>4-bit NF4 base, loss on answer JSON only"]:::train
+        D --> T
+    end
+
+    subgraph P1["Phase 1: Transformers from scratch (no nn.Transformer)"]
+        direction TB
+        M1["Encoder classifier<br/>clause intent, 5 classes"]:::model
+        M2["Decoder LM<br/>next token, causal mask"]:::model
+        M3["Encoder-decoder<br/>clause to plain English"]:::model
+        M2 -. "warm start" .-> M3
+    end
+
+    OFF == "FAISS + BM25 indexes" ==> ON
+    OFF -. "same retriever builds training contexts" .-> FT
+    FT == "trained adapter" ==> ON
