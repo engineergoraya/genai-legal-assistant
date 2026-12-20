@@ -1,0 +1,550 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% ---- switches and names to fill in -------------------------------------------
+\newif\ifappendix
+\appendixtrue            % \appendixfalse to drop the appendix if it counts towards the page limit
+\newcommand{\instructor}{[Instructor name]}
+\newcommand{\ownerA}{[Phase 1 owner]}
+\newcommand{\ownerB}{[Phase 2 owner]}
+\newcommand{\ownerC}{[Phase 3 owner]}
+% ------------------------------------------------------------------------------
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, breaklines=true, frame=tb,
+        framerule=0.3pt, aboveskip=4pt, belowskip=2pt, xleftmargin=2pt, keepspaces=true,
+        commentstyle=\color{gray}, showstringspaces=false}
+\newcommand{\placeholder}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\footnotesize\itshape
+  Placeholder: put \texttt{#1} in \texttt{report/screenshots/}}}}
+\newcommand{\shot}[3]{\IfFileExists{screenshots/#1}{\includegraphics[width=#2]{screenshots/#1}}{\placeholder{#1}{#3}}}
+
+\begin{document}
+
+\title{A Cited, Guarded Assistant for Consumer Policy Questions:\\
+From-Scratch Transformers, Hybrid RAG and QLoRA}
+
+\author{
+\IEEEauthorblockN{Abdul Raheem Goraya (2023170), Taha Shafique (2023716), Tayyab Shahjehan (2023317)}
+\IEEEauthorblockA{Faculty of Computer Science and Engineering, Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI), Topi, Pakistan\\
+DS462 Generative AI with LLMs \quad Instructor: \instructor}}
+
+\maketitle
+
+\begin{abstract}
+Refund, warranty, privacy and terms-of-service documents are long and full of exceptions, so consumers rarely
+read them. We built an assistant that answers a consumer question with a four-way verdict (Yes, No,
+Conditional, Insufficient evidence), a short answer, the conditions that apply, and the IDs of the policy chunks
+it used. The project has three parts. First, encoder, decoder and encoder--decoder Transformers written from
+scratch reach 0.925 test accuracy on clause intent, a validation perplexity of 27.8, and ROUGE-L 0.215 on
+clause simplification. Second, a retrieval-augmented pipeline over 26 real policies (893 chunks) combines BM25
+and dense retrieval (Recall@5 0.974, MRR 0.852) with four guardrails and Qwen2.5-1.5B-Instruct. Third, a QLoRA
+adapter trained on 469 examples raises correct refusals from 0.750 to 0.917, citation precision from 0.829 to
+0.914, and lowers NLI-contradicted claims from 10.5\% to 2.2\% on a 50-question benchmark. On a held-out
+validation split, verdict accuracy rises from 0.592 to 0.817 (McNemar $p=0.0001$). On the benchmark, eligibility
+accuracy moves only from 0.500 to 0.526 ($p=0.453$), because the adapter did not learn the Conditional label.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, LoRA, QLoRA, legal NLP, Transformers, guardrails, citation verification
+\end{IEEEkeywords}
+
+\section{Introduction}
+A consumer who asks ``Can I return opened software to Apple?'' needs a decision, the conditions attached to it,
+and the clause it rests on. A wrong ``Yes'' costs money, so the system must also say when the documents do not
+answer the question. We define the task as: question $\rightarrow$ JSON object with \texttt{question\_intent},
+\texttt{eligibility}, \texttt{answer}, \texttt{conditions}, \texttt{citations} and a fixed disclaimer.
+Our contributions are:
+\begin{itemize}
+\item three Transformer variants built from basic tensor operations, with numerical checks that the padding and causal masks work;
+\item a corpus of 26 Pakistani and US policies, chunked with document, section, page, country and product metadata;
+\item hybrid BM25 + dense retrieval with a tuned similarity threshold and four guardrails;
+\item a 540-example instruction set built with an independent cross-check and a benchmark-overlap filter, with a hand-reviewed validation split;
+\item a base-versus-QLoRA study with significance tests, and claim-level citation checking with an NLI model;
+\item a Gradio demo that shows the verdict, the claim check and the retrieved evidence.
+\end{itemize}
+The optional bonus items in the handout (hybrid retrieval, interactive UI, claim-level verification) are all included.
+
+\section{Related Work}
+The Transformer~\cite{vaswani2017attention} is the base of all our models; our Phase~1 code follows the structure of
+minGPT~\cite{karpathy_mingpt} and the Annotated Transformer~\cite{rush_annotated}. Retrieval-augmented
+generation~\cite{lewis2020rag} grounds a generator in retrieved passages; we combine BM25~\cite{robertson2009bm25}
+and BGE embeddings~\cite{xiao2023cpack} in FAISS~\cite{johnson2019faiss} with reciprocal rank
+fusion~\cite{cormack2009rrf}. LoRA~\cite{hu2022lora} trains low-rank updates of frozen weights, and
+QLoRA~\cite{dettmers2023qlora} stores the frozen base in 4-bit NF4. In legal NLP, LexGLUE~\cite{chalkidis2022lexglue}
+provides LEDGAR and UNFAIR-ToS (the latter from CLAUDETTE~\cite{lippi2019claudette}), CUAD~\cite{hendrycks2021cuad}
+annotates contract clauses, and OPP-115~\cite{wilson2016opp115} annotates privacy policies. Manor and
+Li~\cite{manor2019plain} pair contract clauses with plain-English summaries. For evaluation we use
+ROUGE~\cite{lin2004rouge}, BERTScore~\cite{zhang2020bertscore}, an LLM judge~\cite{zheng2023judge}, and an NLI
+cross-encoder~\cite{reimers2019sbert} based on DeBERTa-v3~\cite{he2023debertav3} to check each claim against its citation.
+
+\section{Data}
+\textbf{Policy corpus.} We collected 26 documents: 10 refund/return policies, 8 terms of service, 5 privacy
+policies and 3 warranties; 15 are Pakistani versions, 10 US and 1 international. Twenty-one are PDFs and five
+were rebuilt from saved HTML because their PDF prints were incomplete. Ingestion cleans headers, footers and
+navigation text and splits each document into sections (625 in total). A manifest records company, type,
+country, product category, source URL and access date for each document.
+
+\textbf{Phase 1 data.} The clause-intent set has 3,441 clauses in five classes (Refund 353, Privacy 800,
+Warranty 688, Liability 800, Other 800), mapped from LEDGAR and UNFAIR-ToS labels, OPP-115 privacy segments and
+keyword-labelled clauses from our corpus, split 80/10/10 with inverse-frequency class weights. The language
+model uses 1.81\,M training tokens of clause text. The simplifier uses the Manor and Li pairs: 259 for training
+after capping duplicate summaries, and 45 human-written pairs for testing.
+
+\textbf{Benchmark.} Fifty questions with gold chunk IDs, gold evidence quotes and gold labels: 16 normal, 22
+edge cases, 7 unanswerable and 5 out of scope. The 38 answerable questions have 10 Yes, 14 No and 14
+Conditional labels. Questions were drafted with Gemini~\cite{gemini2023}, auto-checked by a second LLM pass that
+must agree with the label and quote the evidence, and then reviewed by a group member.
+
+\textbf{Phase 3 data.} Each instruction example is the exact inference input (system prompt, question, and our
+retriever's top-5 chunks) with a target JSON. Gemini drafted 632 policy questions and 70 out-of-scope questions;
+a second independent pass re-labelled each one. Of 155 disagreements, 96 were Conditional versus Yes; a
+2-of-3 tie-break kept 46 of the disputed items. Targets citing a chunk outside the context were dropped (6),
+and 30 questions were removed as near-duplicates of benchmark or dev questions (cosine $\geq 0.92$ or character
+ratio $\geq 0.80$; the closest kept pair has cosine 0.919). The final set has 469 training and 71 validation
+examples. A group member reviewed all 71 validation rows against their cited text and corrected 4 labels.
+
+\section{System Architecture}
+Fig.~\ref{fig:arch} shows the system. Offline, each section is split into chunks of 256 tokens with a
+32-token overlap; each chunk gets an ID such as \texttt{D07\_S3\_C2} (document 7, section 3, chunk 2) and
+carries the document's metadata and page number. Chunks are embedded with bge-small-en-v1.5 into a FAISS
+inner-product index and also indexed with BM25. Online, a question passes four guardrails. G1 refuses requests
+for personal legal advice with a regular expression before any retrieval. Dense and BM25 rankings are fused with
+RRF ($k=60$) and the top 5 chunks are kept. G2 returns ``Insufficient evidence'' without calling the model when
+the best dense cosine is below 0.745. Qwen2.5-1.5B-Instruct~\cite{qwen2025qwen25} then writes the JSON answer with
+greedy decoding; the QLoRA adapter, when enabled, is applied to this same model. G3 validates the JSON against a
+pydantic schema, fixes syntax errors, and retries the model once. G4 keeps only citations that are among the
+retrieved IDs. Finally, an NLI model checks each answer sentence and condition against the cited chunks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture_report.png}
+\caption{System overview. Red boxes are guardrails (G1--G4); dotted arrows lead to the safe fallback. The
+QLoRA adapter (orange) is trained offline and plugs into the same generator.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Phase 1: Transformers from Scratch}
+All three models use our own byte-level BPE tokenizer~\cite{sennrich2016bpe} (8k vocabulary), sinusoidal
+positional encodings, multi-head scaled dot-product attention, position-wise feed-forward layers, and residual
+connections with LayerNorm. No \texttt{nn.Transformer} or \texttt{nn.MultiheadAttention} is used. Each head computes
+\begin{equation}
+\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V,
+\end{equation}
+where $M$ is $0$ for allowed positions and $-\infty$ for blocked ones. Fig.~\ref{fig:masks} shows the three
+masks: padding (keys that are \texttt{[PAD]} are blocked), causal (query $i$ sees keys $\leq i$), and their
+combination used in decoder self-attention. The encoder classifies from a \texttt{[CLS]} position; the decoder
+predicts the next token; the encoder--decoder adds cross-attention with a source padding mask.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/masks.pdf}
+\caption{Attention masks for a toy sequence of four tokens and two \texttt{[PAD]} tokens (dark = may attend).}
+\label{fig:masks}
+\end{figure}
+
+Table~\ref{tab:p1} lists sizes and results, and Fig.~\ref{fig:p1loss} the loss curves. Sizes stay within the
+handout limits ($d_{\text{model}}$ 128--256, 2--4 layers, 4 heads). The classifier reaches 0.925 accuracy and
+0.930 macro-F1 on 345 test clauses. The language model reaches a validation perplexity of 27.8 against 8,000 for
+uniform guessing. The simplifier collapsed to one stock sentence when trained from random weights on 259 pairs;
+initialising its encoder and decoder from our language model raised test ROUGE-L from 0.164 to 0.215 and lowered
+the best validation loss from 3.87 to 3.05. It is level with a copy-the-first-15-words baseline on ROUGE-L (0.219)
+and ahead on ROUGE-2 (0.100 vs.\ 0.082).
+
+\begin{table}[t]
+\centering
+\caption{Phase 1 models (seed 42, Apple M3 Pro CPU)}
+\label{tab:p1}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+ & Encoder & Decoder & Enc--Dec \\
+\midrule
+$d_{\text{model}}$ / layers / heads & 128 / 2 / 4 & 256 / 4 / 4 & 256 / 3+3 / 4 \\
+Parameters & 1.42\,M & 5.21\,M & 7.58\,M \\
+Train time & 92\,s & 17.5\,min & 132\,s \\
+\midrule
+Result & acc.\ 0.925 & ppl 27.8 & ROUGE-L 0.215 \\
+ & F1 0.930 & & ROUGE-2 0.100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/p1_losses.pdf}
+\caption{Phase 1 training and validation loss. Early stopping keeps the checkpoint with the best validation loss (red dot).}
+\label{fig:p1loss}
+\end{figure*}
+
+Each model passes numerical sanity checks. Appending 20 \texttt{[PAD]} tokens changes the classifier logits by
+0.0, and attention on padding keys is 0.0. Changing the last input token changes the language model's earlier
+logits by 0.0, so the causal mask holds. The language model gives a real clause a perplexity of 339 and the same
+words shuffled 2,243. Source padding changes the simplifier's logits by 0.0, and a different source changes its
+prediction (maximum logit change 1.73), so cross-attention is used. One weakness is domain shift: the
+classifier, trained on clauses, labels 2 of 5 consumer questions correctly.
+
+\section{Phase 2: Retrieval-Augmented Generation}
+\textbf{Retrieval.} Table~\ref{tab:ret} compares chunk sizes, embedders and retrieval modes on the answerable
+benchmark questions. Hybrid retrieval beats dense and BM25 retrieval at every chunk size; at 256 tokens it raises
+MRR from 0.787 (dense) to 0.852 and Recall@5 from 0.895 to 0.974. BM25 alone is strong (Recall@5 0.947), partly
+because the benchmark questions were drafted from the chunks and share their words. Chunks of 384 tokens reach
+Recall@5 1.000, but we keep 256: the gaps are one or two of 38 questions, and smaller chunks give more precise
+citations and shorter prompts for a 1.5B model. Gold IDs refer to the 256-token chunking; for other sizes the
+evidence quotes are mapped to chunks, which fails for one question at 384 tokens ($n=37$).
+
+\begin{table}[t]
+\centering
+\caption{Retrieval ablation on answerable benchmark questions}
+\label{tab:ret}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccc}
+\toprule
+Chunk & Mode & $n$ & R@1 & R@3 & R@5 & MRR \\
+\midrule
+256/32 & dense (bge) & 38 & 0.671 & 0.829 & 0.895 & 0.787 \\
+256/32 & BM25 & 38 & 0.671 & 0.895 & 0.947 & 0.796 \\
+256/32 & \textbf{hybrid (bge)} & 38 & \textbf{0.724} & \textbf{0.934} & \textbf{0.974} & \textbf{0.852} \\
+256/32 & hybrid (MiniLM) & 38 & 0.803 & 0.934 & 0.961 & 0.897 \\
+384/48 & hybrid (bge) & 37 & 0.784 & 1.000 & 1.000 & 0.878 \\
+512/64 & hybrid (bge) & 38 & 0.763 & 0.974 & 1.000 & 0.866 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Threshold.} The G2 threshold was tuned on 97 separate dev questions (76 answerable, 21 that should be
+refused). At 0.745 it keeps 90.8\% of answerable questions and rejects 81.0\% of the others (balanced accuracy
+0.859). \textbf{Prompt.} The system prompt (Appendix) says to use only the excerpts, defines the four labels,
+requires citations copied from the excerpt IDs, and fixes the JSON keys. Each excerpt is shown with its ID,
+company, document type, country and section title. \textbf{Guardrails.} The G1 regular expression refuses 26 of 30
+drafted legal-advice questions and none of 824 policy questions; the four misses are ``Can I sue \dots''
+phrasings. The base model produced valid JSON on the first try for every question that reached it, so G3's repair never fired.
+\textbf{Top-$k$.} With $k=3$ citation precision is highest (0.871) but the missed-exception rate is worst
+(0.750); $k=5$ gives the best eligibility accuracy (0.500) and $k=8$ dilutes the context.
+
+\section{Phase 3: QLoRA Fine-Tuning}
+We fine-tune the Phase 2 generator with QLoRA using peft~\cite{peft}, TRL~\cite{trl} and
+bitsandbytes~\cite{bitsandbytes} (Table~\ref{tab:qlora}). The loss covers only the answer JSON: in a logged
+example, 119 of 1,510 tokens carry loss, starting at \texttt{\{"question\_intent"}. Without this mask, about 93\%
+of the loss would come from reproducing the prompt and policy text. Fig.~\ref{fig:qlora} shows training loss
+falling from 0.469 to 0.162 while validation loss levels off at 0.227 (step 40) and 0.226 (step 60), so a third
+epoch would mostly over-fit. The adapter has 18,464,768 trainable parameters, 1.18\% of 1,562,179,072.
+
+\begin{table}[t]
+\centering
+\caption{QLoRA configuration (Colab Tesla T4)}
+\label{tab:qlora}
+\small
+\begin{tabular}{ll}
+\toprule
+Base model & Qwen2.5-1.5B-Instruct, 4-bit NF4, double quant. \\
+LoRA & $r=16$, $\alpha=32$, dropout 0.05 \\
+Target modules & q, k, v, o, gate, up, down projections \\
+Trainable & 18.46\,M of 1,562\,M (1.18\%) \\
+Optimiser & paged AdamW 8-bit, lr $2\times10^{-4}$, cosine \\
+Batch / epochs & $2\times8$ accumulation $=16$ / 2 (60 steps) \\
+Max length / seed & 2048 tokens / 462 \\
+Data / time & 469 train, 71 val / 25.3 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/qlora_loss.pdf}
+\caption{QLoRA loss. Training loss is computed on answer tokens only.}
+\label{fig:qlora}
+\end{figure}
+
+\section{Evaluation}
+\textbf{Metrics.} Recall@$k$ and MRR use the gold chunk IDs. \emph{Format compliance} is the share of first
+outputs that parse and validate. \emph{Eligibility accuracy} is computed on the 38 answerable questions.
+\emph{Citation precision/recall} compare cited IDs with gold IDs. The \emph{missed-exception rate} is the share
+of gold exceptions not mentioned in the answer or conditions. \emph{Fallback accuracy} is the share of the 12
+should-refuse questions that end in ``Insufficient evidence''; the \emph{false-fallback rate} is the share of
+answerable questions refused. ROUGE-L and BERTScore compare answers with gold answers. The NLI check labels each
+claim supported, contradicted or unsupported. The LLM judge (gemini-3.1-flash-lite) scores each cited answer
+from 1 to 5 for support by its sources.
+
+\begin{table}[t]
+\centering
+\caption{Base vs.\ QLoRA on the 50-question benchmark (same T4, retriever, $k=5$ and threshold)}
+\label{tab:bvl}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Metric & Base & LoRA & $\Delta$ \\
+\midrule
+Format compliance (1st try) & 1.000 & 1.000 & 0.000 \\
+Eligibility accuracy & 0.500 & 0.526 & +0.026 \\
+Citation precision & 0.829 & \textbf{0.914} & +0.086 \\
+Citation recall & 0.750 & \textbf{0.803} & +0.053 \\
+Missed-exception rate $\downarrow$ & 0.588 & 0.529 & $-$0.059 \\
+Fallback accuracy & 0.750 & \textbf{0.917} & +0.167 \\
+False-fallback rate $\downarrow$ & 0.079 & 0.079 & 0.000 \\
+ROUGE-L & 0.438 & 0.475 & +0.037 \\
+BERTScore F1 & 0.505 & 0.535 & +0.030 \\
+Claims supported (NLI) & 0.632 & 0.644 & +0.013 \\
+Answers fully supported (NLI) & 0.553 & \textbf{0.667} & +0.114 \\
+Claims contradicted (NLI) $\downarrow$ & 0.105 & \textbf{0.022} & $-$0.083 \\
+Judge faithfulness (1--5) & 4.17 & 4.60 & +0.43 \\
+Mean latency (s) $\downarrow$ & 2.99 & 5.56 & +2.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Base vs.\ LoRA.} Table~\ref{tab:bvl} and Fig.~\ref{fig:bars} compare the two systems; only the
+generator weights differ. The adapter improves refusals (0.750 to 0.917), citation precision (0.829 to 0.914)
+and the share of answers whose every claim is supported (0.553 to 0.667), and cuts contradicted claims from
+10.5\% to 2.2\%. Judge faithfulness rises from 4.17 to 4.60 over 35 paired answers (higher on 7, lower on 4),
+but a Wilcoxon signed-rank test gives $p=0.085$, so this is a positive trend, not a significant result. Seven
+questions changed outcome: 5 were fixed (B017, B019, B032, and refusals on B039 and B042) and 2 broken (B006,
+B031). An exact McNemar test on these gives $p=0.453$, so the overall benchmark gain is not significant with 50
+questions. Retrieval metrics are identical by construction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/base_vs_lora.pdf}
+\caption{Selected benchmark metrics (rates marked $\downarrow$: lower is better).}
+\label{fig:bars}
+\end{figure}
+
+\textbf{What did not improve.} Fig.~\ref{fig:conf} shows why eligibility accuracy barely moves: neither model
+predicts Conditional for gold-Conditional questions (1 of 14 for LoRA); they answer Yes or No instead. The
+held-out validation split (Table~\ref{tab:val}) separates two explanations. Each validation example stores
+its pipeline prompt, so retrieval is fixed and only the generator changes. Accuracy rises from 0.592 to
+0.817 (17 fixed, 1 broken, McNemar $p=0.0001$), mostly from Insufficient-evidence answers (10/24 to 21/24).
+Conditional stays at 2/9 even here, so the adapter did not learn the label; the benchmark is not simply
+asking different questions. Section~\ref{sec:err} gives the reasons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/confusion.pdf}
+\caption{Eligibility confusion on the 38 answerable benchmark questions.}
+\label{fig:conf}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Held-out validation split (71), adapter off vs.\ on}
+\label{tab:val}
+\small
+\begin{tabular}{lcc}
+\toprule
+Gold label & Base & LoRA \\
+\midrule
+Yes & 24/27 & 25/27 \\
+No & 8/11 & 10/11 \\
+Insufficient evidence & 10/24 & 21/24 \\
+Conditional & 0/9 & 2/9 \\
+\midrule
+Accuracy & 0.592 & 0.817 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Latency.} LoRA answers take 5.56\,s against 2.99\,s on the T4 although outputs have similar length,
+because the unmerged adapter adds two small matrix products per projection per token. Merging the adapter into
+the weights for deployment removes this cost.
+
+\section{Demo Application}
+The Gradio~\cite{abid2019gradio} app runs the same \texttt{RAG.answer()} used for evaluation. The user picks Base
+or Base\,+\,LoRA (one model in memory; the adapter is switched off with peft's \texttt{disable\_adapter}),
+hybrid or dense retrieval, and top-$k$. The app shows a coloured verdict card, the claim check with entailment
+and contradiction probabilities, and the retrieved chunks, with cited chunks outlined and evidence sentences
+highlighted. Fig.~\ref{fig:ui} shows the side-by-side view for B032, a question the adapter fixed. The appendix
+shows a correct cited answer, a legal-advice refusal and a low-similarity fallback.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshots/ui_base_vs_lora.png}
+\caption{Demo UI components on benchmark question B032 (gold: No). The base model answers Yes; the adapter answers
+No. Rendered from saved benchmark predictions with the app's own rendering functions (\texttt{verdict\_html},
+\texttt{claims\_html}); the claim check marks both answers supported, a known NLI miss (Section~\ref{sec:err}).}
+\label{fig:ui}
+\end{figure*}
+
+\section{Error Analysis}\label{sec:err}
+\textbf{B039: invented contact details (base), fixed by LoRA.} Asked how to return a mattress to IKEA in
+Germany, the base model answered Yes with steps that include the phone number ``+49 30 20 20 20 20'', which
+appears nowhere in the corpus, and cited an IKEA US chunk. G2 let the question through because the topic matches
+(cosine 0.764), and no component compares countries. The claim check marks 4 of 5 claims contradicted
+(Fig.~\ref{fig:b039}). The adapter answers ``Insufficient evidence''; 143 of its 469 training targets have this label, most of them
+questions whose retrieved context is related but does not answer them. B041 (foodpanda privacy in Singapore) is still answered from the
+Pakistani policy; a country-metadata check is the fix.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{screenshots/ui_b039_claims.png}
+\caption{B039, base model: the invented phone number and steps are marked contradicted by the NLI check.
+Rendered from saved benchmark predictions with the demo app's UI components.}
+\label{fig:b039}
+\end{figure}
+
+\textbf{B006: a satisfied condition read as a refusal (broken by LoRA).} The user returns an opened IKEA product
+within 90 days; the policy allows 180. The base model answered Yes. The adapter found the 180-day rule but
+rewrote it as ``will not accept \dots unless you bring it back within 180 days'' and answered No, without
+comparing 90 with 180. The claim check marks this claim contradicted ($P=0.999$), so the demo flags it.
+Training targets that state the user's facts against the rule would address this.
+
+\textbf{B007: a retrieval error no generator can fix.} The answer to a J.\ return question is split across a chunk
+boundary; the best cosine is 0.729, below 0.745, so G2 refuses before the model runs, in both systems.
+Overlapping smaller chunks or a threshold on the fused score would help.
+
+\textbf{The Conditional gap.} We see three causes. (1) The label is about one token of a roughly 92-token
+target, so mislabelling Conditional as Yes costs about 1\% of an example's loss. (2) \texttt{eligibility} is
+generated before \texttt{conditions}, so the model commits to a label before it writes the conditions that would
+justify it; on B017 it wrote six correct conditions after choosing the label. (3) Conditional versus Yes was the
+most disputed pair during data construction (96 of 155 disagreements). Placing conditions first, weighting
+label tokens, and oversampling Conditional are the next steps. \textbf{Claim check as a safety net.} On the base
+run it flags 12 of 19 wrong or should-refuse answers and 5 of 19 correct ones; it misses B032, where the general
+exchange clause entails the wrong ``Yes''.
+
+\section{Limitations and Ethics}
+The system gives general information, not legal advice: every answer carries a disclaimer and G1 refuses personal
+legal-advice requests, but a confident wrong ``Yes'' remains possible. The corpus has 26 English documents, mostly
+Pakistani and US versions, and policies change after the access date. Benchmark, dev and training data were
+drafted by an LLM; the 50 benchmark and 71 validation labels were then reviewed by a single group member, so we
+have no inter-annotator agreement. That review corrected 4 of 71 validation labels, which suggests the drafting
+pipeline mislabels about one example in eighteen. With 50 questions, one question moves eligibility accuracy by
+2.6 points, and we trained once with one seed. The judge is itself an LLM. The G1 regular expression was written
+while reading the drafted questions, so its refusal rate is optimistic. Company policies are used for
+non-commercial academic work with their sources recorded; Gemini never produces the assistant's answers.
+
+\section{Conclusion}
+Writing the Transformer from scratch let us test the masks numerically rather than by inspection. Hybrid
+retrieval with a tuned threshold finds the right chunk in the top five for 97\% of answerable questions, and the
+guardrails turn most unanswerable questions into explicit refusals. QLoRA on 469 examples taught the 1.5B model
+when to refuse and what to cite, but not when an answer is Conditional. Future work: generate conditions before
+the label, weight label tokens, add a country and product filter, merge the adapter, and build a larger benchmark
+with two independent reviewers.
+
+\section*{Member Contributions}
+\textbf{\ownerA} (Phase 1): tokenizer, attention and mask code, the three models, sanity checks and Phase 1
+results. \textbf{\ownerB} (Phase 2 and evaluation): ingestion, chunking, indexing, retrieval, guardrails,
+benchmark, evaluation scripts, ablations and the demo. \textbf{\ownerC} (Phase 3): instruction dataset,
+overlap check, QLoRA training on Colab, base-versus-LoRA comparison and validation review.
+All members collected policies and wrote this report.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\ifappendix
+\clearpage
+\appendices
+\section{Demo screenshots and threshold plot}
+All UI images below were rendered from saved benchmark predictions (\texttt{eval/results/*/predictions.jsonl})
+with the demo app's rendering functions; the control header mirrors the app's settings for that run.
+
+\begin{figure}[h]
+\centering
+\shot{ui_correct_answer.png}{\columnwidth}{4cm}
+\caption{B021, LoRA: a correct cited answer; the supporting sentence is highlighted in the cited chunk.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{ui_refusal.png}{\columnwidth}{3cm}
+\caption{B050: guardrail G1 refuses a personal legal-advice request before retrieval.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{ui_low_similarity.png}{\columnwidth}{3cm}
+\caption{B048: guardrail G2 rejects an unrelated question (best cosine 0.557 $<$ 0.745); the model is not called.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{ui_contradicted_b039.png}{\columnwidth}{4cm}
+\caption{B039, base model, full view with the retrieved IKEA US chunk and the highlighted evidence.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{colab_training.png}{\columnwidth}{3cm}
+\caption{QLoRA training output on Colab.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{colab_gpu.png}{\columnwidth}{2.5cm}
+\caption{\texttt{nvidia-smi} on the Colab Tesla T4.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{colab_benchmark_log.png}{\columnwidth}{2.5cm}
+\caption{LoRA benchmark run log on Colab.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\shot{live_demo.png}{\columnwidth}{3cm}
+\caption{The live Gradio app on Colab (gradio.live link).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{figures/threshold_score_distribution.png}
+\caption{Best dense cosine for answerable and should-refuse dev questions; the dashed line is the chosen threshold 0.745.}
+\end{figure}
+
+\section{Prompt template and output}
+\begin{lstlisting}
+SYSTEM: You are a consumer-policy assistant ... using ONLY the policy
+excerpts given in the user message.
+Rules: 1. Use only the excerpts ... If the excerpts do not answer,
+set "eligibility" to "Insufficient evidence" and "citations" to [].
+2. "eligibility": Yes | No | Conditional | Insufficient evidence.
+3. "citations": IDs (like D07_S3_C2) of supporting excerpts.
+4. "conditions": every condition, time limit or exception that applies.
+7. Reply with ONE JSON object and nothing else.
+USER: Policy excerpts:
+[D04_S1_C1] Hush Puppies - refund_return (PK) - <section title>
+<chunk text> ...
+Question: <question>   Return the JSON object.
+\end{lstlisting}
+
+\begin{lstlisting}
+{"question_intent": "Refund", "eligibility": "No",
+ "answer": "At Hush Puppies, products cannot be exchanged if they
+            look slightly different in person due to screen lighting.",
+ "conditions": [], "citations": ["D04_S1_C1"],
+ "disclaimer": "This is general information from the company's
+                published policy, not legal advice."}
+\end{lstlisting}
+LoRA output for B032 (\texttt{eval/results/lora\_hybrid\_k5/predictions.jsonl}).
+
+\section{Key code excerpts}
+\begin{lstlisting}[language=Python]
+# phase1_transformers/masks.py
+def make_padding_mask(ids, pad_id=0):
+    return (ids != pad_id)[:, None, None, :]  # (B, 1, 1, T_k)
+def make_causal_mask(T, device=None):
+    return torch.tril(torch.ones(T, T, dtype=torch.bool, device=device))[None, None, :, :]  # (1, 1, T, T)
+# phase1_transformers/layers.py, MultiHeadAttention.forward
+scores = q @ k.transpose(-2, -1) / math.sqrt(self.d_k)  # (B, H, T_q, T_k)
+scores = scores.masked_fill(~mask, float("-inf"))
+attn = F.softmax(scores, dim=-1)       # (B, H, T_q, T_k), each row sums to 1
+\end{lstlisting}
+\begin{lstlisting}[language=Python]
+# phase2_rag/pipeline.py, RAG.answer (guardrail G2)
+best = self.retriever.best_dense(question)
+if best < self.threshold:
+    trace["fallback"] = "low_similarity"
+    return self._done(safe_fallback(REFUSAL_TEXT["low_similarity"], "low_similarity"), trace, t0)
+\end{lstlisting}
+\fi
+
+\end{document}

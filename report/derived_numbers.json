@@ -1,0 +1,38 @@
+{
+  "elig_flips_fixed": [
+    "B017",
+    "B019",
+    "B032"
+  ],
+  "elig_flips_broken": [
+    "B006",
+    "B031"
+  ],
+  "outcome_flips_fixed": [
+    "B017",
+    "B019",
+    "B032",
+    "B039",
+    "B042"
+  ],
+  "outcome_flips_broken": [
+    "B006",
+    "B031"
+  ],
+  "outcome_mcnemar_p": 0.453,
+  "base_flagged_wrong": "12/19",
+  "base_flagged_correct": "5/19",
+  "lora_flagged_wrong": "8/16",
+  "lora_flagged_correct": "4/20",
+  "judge_model": "gemini-3.1-flash-lite",
+  "judge_n": 35,
+  "judge_base_mean": 4.171,
+  "judge_lora_mean": 4.6,
+  "judge_lora_higher": 7,
+  "judge_lora_lower": 4,
+  "judge_wilcoxon_p": 0.085,
+  "val_fixed": 17,
+  "val_broken": 1,
+  "val_mcnemar_p": 0.0001,
+  "intent_total": 3441
+}

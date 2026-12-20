@@ -1,0 +1,26 @@
+%% Compact system diagram for the IEEE report (figure*). Full version: docs/figures/architecture.mmd
+flowchart LR
+    classDef store fill:#eef2f7,stroke:#6b7b8f,color:#1f2933
+    classDef guard fill:#fdecea,stroke:#c0392b,color:#1f2933
+    classDef model fill:#e8f1fd,stroke:#2f6fdb,color:#1f2933
+    classDef train fill:#fff4e5,stroke:#e08a2c,color:#1f2933
+    classDef out fill:#eaf7ee,stroke:#2e8b57,color:#1f2933
+
+    DOC["26 policies<br/>PDF + HTML<br/>PK / US"]:::store --> ING["Ingest + section<br/>split (625)"] --> CH["Chunks 256/32 (893)<br/>ID D07_S3_C2<br/>doc, section, page,<br/>country, product"]
+    CH --> IX["bge-small FAISS<br/>+ BM25 index"]:::store
+
+    Q(["Question"]) --> G1["G1 refusal<br/>legal-advice regex"]:::guard
+    G1 --> RET["Hybrid retrieval<br/>RRF k = 60, top-5"]
+    IX --> RET
+    RET --> G2["G2 threshold<br/>best cosine ≥ 0.745"]:::guard
+    G2 --> LLM["Qwen2.5-1.5B-Instruct<br/>prompt: rules + 5 chunks<br/>greedy, JSON"]:::model
+    AD["QLoRA adapter<br/>r = 16, 1.18 %"]:::train -.-> LLM
+    LLM --> G3["G3 schema<br/>pydantic + 1 repair"]:::guard
+    G3 --> G4["G4 citations<br/>IDs ⊆ top-5"]:::guard
+    G4 --> NLI["NLI claim check<br/>DeBERTa-v3"]:::model
+    NLI --> OUT(["Verdict JSON<br/>+ Gradio UI"]):::out
+    G1 -. refuse .-> FB(["Insufficient evidence<br/>/ refusal"]):::out
+    G2 -. below .-> FB
+    G3 -. invalid .-> FB
+
+    DS["540 examples<br/>LLM-drafted, cross-checked"]:::train --> TR["QLoRA training<br/>NF4, Colab T4"]:::train --> AD

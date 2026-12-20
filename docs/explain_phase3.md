@@ -43,7 +43,7 @@ Design choices worth defending in the viva:
 - **Out-of-scope targets are fixed refusal texts**, not LLM-generated, so the refusal wording is consistent.
   - The regex in `guardrails.py` catches most personal-legal-advice questions before the model runs.
   - The model is trained to refuse anyway, as a second line of defence for phrasings the regex misses ("Can I sue my grocery store for…").
-  - The regex was widened in M3 and re-checked: it wrongly refuses 0 of 1,145 answerable questions.
+  - The regex was widened in M3 and re-checked: it wrongly refuses 0 of 824 policy questions and catches 26 of 30 legal-advice questions (`python eval/guardrail_check.py` → `eval/results/guardrail_check.json`).
 - **Validation split:** 71 examples, stratified by type, exported to `data/val_review.csv` for hand checking (section 8).
 
 **Our dataset** (`phase3_peft/data/report.md`):

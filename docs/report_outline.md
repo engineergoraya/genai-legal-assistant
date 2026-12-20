@@ -127,7 +127,7 @@ For 4 pages: drop Fig. 3 and Fig. 5, merge Tables IV and V, and cut Related Work
   - Note: gold IDs are for 256/32; other sizes map the evidence quotes, and one quote can't be mapped at 384, hence n = 37.
 - **BM25 alone is strong** (R@5 0.947), partly a benchmark bias: the questions were drafted from the chunks, so they share words with them. Hybrid is the safe choice for real paraphrased queries.
 - **Guardrails** (one line each):
-  1. legal-advice regex refusal: 26/30 out-of-scope advice questions refused, 0/1,145 answerable questions wrongly refused;
+  1. legal-advice regex refusal: 26/30 out-of-scope advice questions refused, 0/824 policy questions wrongly refused (`eval/results/guardrail_check.json`);
   2. similarity threshold 0.745 on the best dense score, tuned on 97 dev questions (keeps 90.8% of answerable, rejects 81.0% of negatives, balanced accuracy 0.859);
   3. JSON schema (pydantic): syntax repair, then 1 LLM retry; first-try compliance 1.00;
   4. citation check: cited IDs must be in the top-5.

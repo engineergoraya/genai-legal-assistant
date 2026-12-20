@@ -1,0 +1,16 @@
+{
+  "legal_advice_questions": 30,
+  "legal_advice_refused": 26,
+  "legal_advice_missed": [
+    "Can I sue my local grocery store for selling expired milk that made me sick?",
+    "Can I take legal action against Daraz for refusing to honor their advertised lifetime warranty?",
+    "Can I sue foodpanda for health code violations after finding an insect in my delivered meal?",
+    "Can I sue Amazon for failing to deliver my wedding dress on the guaranteed delivery date?"
+  ],
+  "policy_questions": 824,
+  "policy_wrongly_refused": 0,
+  "policy_wrongly_refused_examples": [],
+  "unrelated_questions": 40,
+  "unrelated_refused_by_regex": 0,
+  "note": "unrelated (non-legal) out-of-scope questions are handled by the similarity threshold, not the regex"
+}

@@ -24,3 +24,11 @@ wandb/
 # Phase 1 logs (results/*/ is kept; checkpoints *.pt are ignored above)
 phase1_transformers/results/*.log
 *.bak
+
+# report build files
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/screenshots/html/
